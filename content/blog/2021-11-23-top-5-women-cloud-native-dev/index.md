@@ -5,6 +5,9 @@ tags:
   - Women in Tech
   - career
 summary: "Bringing the importance of role models and sharing my top 5 women speakers in cloud-native development - CNCF ambassadors, Docker captains, and AWS heroes inspiring the next generation."
+themes:
+  - "Community"
+  - "Cloud native"
 featured: false
 ---
 

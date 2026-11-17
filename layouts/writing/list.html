@@ -2,18 +2,19 @@
 {{ $ext := site.Data.writing | default slice }}
 {{ $items := slice }}
 {{ range where site.RegularPages "Section" "blog" }}
-  {{ $items = $items | append (dict "title" .Title "date" .Date "source" "Blog" "url" .RelPermalink "summary" (.Params.summary | default (.Summary | plainify | truncate 160)) "image" (partial "post-cover.html" .) "external" false) }}
+  {{ $items = $items | append (dict "title" .Title "date" .Date "source" "Blog" "url" .RelPermalink "summary" (.Params.summary | default (.Summary | plainify | truncate 160)) "image" (partial "post-cover.html" .) "external" false "themes" (.Params.themes | default slice)) }}
 {{ end }}
 {{ range where $ext "kind" "article" }}
-  {{ $items = $items | append (dict "title" .title "date" (time .date) "source" .source "url" .url "summary" .summary "image" .image "external" true) }}
+  {{ $items = $items | append (dict "title" .title "date" (time .date) "source" .source "url" .url "summary" .summary "image" .image "external" true "themes" (.themes | default slice)) }}
 {{ end }}
 {{ $items = sort $items "date" "desc" }}
 {{ $sources := slice }}{{ range $items }}{{ $sources = $sources | append .source }}{{ end }}
+{{ $themeOrder := slice "eBPF" "Cloud native" "Go" "Conferences" "Community" "Career" }}
 {{ $labs := sort (where $ext "kind" "lab") "date" "desc" }}
 {{ $translations := where $ext "kind" "translation" }}
 <div class="container container--xwide">
   <header class="page-header page-header--left">
-    <h1 class="page-header__title">Writing</h1>
+    <h1 class="page-header__title">Writings</h1>
     <p class="talks-summary">Posts on this blog, on the Isovalent and Cilium blogs and on Medium, plus the hands-on labs I built and the translations I contribute. {{ len $items }} articles, {{ len $labs }} labs.</p>
     {{ with .Content }}<div class="page-header__content">{{ . }}</div>{{ end }}
   </header>
@@ -21,14 +22,19 @@
   <section class="pod-section">
     <h2 class="pod-section__title">Articles</h2>
     <div class="talk-filters" data-filters>
+      <div class="talk-filters__group" role="group" aria-label="Filter by theme">
+        <button type="button" class="filter-chip" data-theme-filter="all" aria-pressed="true">All themes</button>
+        {{ range $themeOrder }}<button type="button" class="filter-chip" data-theme-filter="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+      </div>
       <div class="talk-filters__group" role="group" aria-label="Filter by publication">
-        <button type="button" class="filter-chip" data-source="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-chip" data-source="all" aria-pressed="true">All publications</button>
         {{ range $sources | uniq }}<button type="button" class="filter-chip" data-source="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
       </div>
     </div>
+    <p class="talk-filters__count" data-count aria-live="polite"></p>
     <div class="talk-grid" data-grid>
       {{ range $items }}
-      <article class="talk-card" data-item data-source="{{ .source }}">
+      <article class="talk-card" data-item data-source="{{ .source }}" data-themes="{{ delimit .themes "|" }}">
         <a href="{{ .url }}" class="talk-card__link"{{ if .external }} target="_blank" rel="noopener"{{ end }}>
           <div class="talk-card__media">
             {{ with .image }}<img src="{{ . }}" alt="" loading="lazy" decoding="async" width="1200" height="630">{{ else }}<div class="talk-card__placeholder"><span>{{ $.Title }}</span></div>{{ end }}
@@ -38,6 +44,7 @@
             <div class="talk-card__meta">{{ .date.Format "Jan 2, 2006" }}{{ if .external }} · {{ .source }} ↗{{ end }}</div>
             <h3 class="talk-card__title">{{ .title }}</h3>
             <p class="talk-card__summary">{{ .summary | truncate 140 }}</p>
+            {{ with .themes }}<div class="theme-tags">{{ range . }}<span class="theme-tag">{{ . }}</span>{{ end }}</div>{{ end }}
           </div>
         </a>
       </article>
@@ -57,6 +64,7 @@
           <div class="talk-card__meta">{{ .source }} · {{ (time .date).Format "Jan 2006" }} ↗</div>
           <h3 class="talk-card__title">{{ .title }}</h3>
           <p class="talk-card__summary">{{ .summary }}</p>
+          {{ with .themes }}<div class="theme-tags">{{ range . }}<span class="theme-tag">{{ . }}</span>{{ end }}</div>{{ end }}
         </div>
       </a></article>
       {{ end }}
@@ -75,6 +83,7 @@
           <div class="talk-card__meta">{{ .source }}{{ with .date }} · {{ (time .).Format "2006" }}{{ end }} ↗</div>
           <h3 class="talk-card__title">{{ .title }}</h3>
           <p class="talk-card__summary">{{ .summary }}</p>
+          {{ with .themes }}<div class="theme-tags">{{ range . }}<span class="theme-tag">{{ . }}</span>{{ end }}</div>{{ end }}
         </div>
       </a></article>
       {{ end }}
@@ -86,10 +95,24 @@
 (() => {
   const root = document.querySelector('[data-filters]'); if (!root) return;
   const cards = [...document.querySelectorAll('[data-grid] [data-item]')];
+  const count = document.querySelector('[data-count]');
+  const state = { theme: 'all', source: 'all' };
+  const apply = () => {
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (state.theme === 'all' || c.dataset.themes.split('|').includes(state.theme))
+        && (state.source === 'all' || c.dataset.source === state.source);
+      c.hidden = !ok; if (ok) shown++;
+    }
+    count.textContent = shown === cards.length ? '' : (shown ? `Showing ${shown} of ${cards.length} articles` : 'No articles match these filters');
+  };
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    root.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    cards.forEach(c => { c.hidden = !(b.dataset.source === 'all' || c.dataset.source === b.dataset.source); });
+    const key = b.dataset.themeFilter !== undefined ? 'theme' : 'source';
+    const attr = key === 'theme' ? 'data-theme-filter' : 'data-source';
+    state[key] = b.getAttribute(attr);
+    root.querySelectorAll(`[${attr}]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+    apply();
   });
 })();
 </script>

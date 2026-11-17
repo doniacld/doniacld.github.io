@@ -19,8 +19,14 @@
       {{- end }}
     </div>
     <div class="intro__ctas">
-      <a class="btn btn--primary" href="/talks/">See my talks</a>
-      <a class="btn btn--secondary" href="/speaker-kit/">Invite me to speak</a>
+      <a class="cta cta--solid" href="/talks/">
+        <span>See my talks</span>
+        <svg class="cta__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="cta cta--ghost" href="/speaker-kit/">
+        <svg class="cta__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM19 11a7 7 0 0 1-14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Invite me to speak</span>
+      </a>
     </div>
     </div>
     <div class="intro__photo">
@@ -74,11 +80,11 @@
   {{ end }}
   
   {{/* Latest Podcasts - sorted by date descending */}}
-  {{ $podcasts := (where .Site.RegularPages "Section" "podcasts").ByDate.Reverse }}
+  {{ $podcasts := (where (where .Site.RegularPages "Section" "podcasts") "Params.category" "tech").ByDate.Reverse }}
   {{ if $podcasts }}
   <section class="section">
     <div class="section__header">
-      <h2 class="section__title">Latest Podcasts</h2>
+      <h2 class="section__title">Latest Live Streams</h2>
       <a href="/podcasts/" class="section__link">View all →</a>
     </div>
     <div class="talk-grid">
@@ -96,12 +102,27 @@
       <a href="{{ .profile }}" class="section__link" target="_blank" rel="noopener">@doniacld →</a>
     </div>
     {{ with .posts }}
-    <div class="insta-grid">
-      {{ range first 6 . }}
-      <blockquote class="instagram-media" data-instgrm-permalink="{{ . }}" data-instgrm-version="14"><a href="{{ . }}" target="_blank" rel="noopener">View this post on Instagram</a></blockquote>
-      {{ end }}
+    <div class="reels" data-reels>
+      <button type="button" class="reels__nav reels__nav--prev" aria-label="Previous reels" data-dir="-1">‹</button>
+      <div class="reels__track" data-track>
+        {{ range . }}
+        <a class="reel" href="{{ .url }}" target="_blank" rel="noopener" aria-label="Watch on Instagram{{ with .date }} ({{ (time .).Format "January 2, 2006" }}){{ end }}">
+          <img src="{{ .image }}" alt="" loading="lazy" decoding="async">
+          {{ if eq .kind "reel" }}<span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>{{ end }}
+        </a>
+        {{ end }}
+      </div>
+      <button type="button" class="reels__nav reels__nav--next" aria-label="Next reels" data-dir="1">›</button>
     </div>
-    <script async src="https://www.instagram.com/embed.js"></script>
+    <script>
+    (() => {
+      const root = document.querySelector('[data-reels]'); if (!root) return;
+      const track = root.querySelector('[data-track]');
+      root.querySelectorAll('.reels__nav').forEach(b => b.addEventListener('click', () => {
+        track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: 'smooth' });
+      }));
+    })();
+    </script>
     {{ else }}
     <a class="insta-cta" href="{{ .profile }}" target="_blank" rel="noopener">
       <span class="insta-cta__icon">{{ partial "icons/social.html" "instagram" }}</span>

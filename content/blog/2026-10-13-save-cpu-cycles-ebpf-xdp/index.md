@@ -11,6 +11,8 @@ tags:
   - networking
   - performance
 summary: "I wrote the same packet drop two ways, in TC and in XDP, and measured the CPU. On veth, XDP was 1.7% slower. On a real driver it cut cycles by 28%. Where XDP runs decides what it saves."
+themes:
+  - "eBPF"
 featured: false
 draft: false
 ---

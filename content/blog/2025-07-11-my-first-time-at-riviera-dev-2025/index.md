@@ -9,6 +9,9 @@ tags:
   - ebpf
 summary: "Three days in Provence with talks, workshops, yoga and socca: my favorite sessions at Riviera Dev 2025, what it was like to speak there, and the small joys that made it special."
 original_url: "https://www.linkedin.com/pulse/my-first-time-riviera-dev-2025-attendee-speaker-donia-chaiehloudj-cwn0e/"
+themes:
+  - "Conferences"
+  - "Community"
 featured: false
 draft: false
 ---

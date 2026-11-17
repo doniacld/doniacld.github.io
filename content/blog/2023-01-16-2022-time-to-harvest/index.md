@@ -6,6 +6,9 @@ tags:
   - public-speaking
   - career
 summary: "A reflection on 2022 - a year of community building, public speaking, and personal growth. Discussing accomplishments, challenges, and learnings from a transformative year."
+themes:
+  - "Career"
+  - "Community"
 featured: true
 ---
 

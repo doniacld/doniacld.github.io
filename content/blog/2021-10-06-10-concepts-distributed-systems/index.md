@@ -4,6 +4,8 @@ date: 2021-10-06
 tags:
   - cloud
 summary: "A brief lexicon of cloud computing main principles - covering availability, scalability, load balancing, caching, replication, sharding, monitoring, and observability."
+themes:
+  - "Cloud native"
 featured: false
 ---
 

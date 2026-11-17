@@ -4,6 +4,8 @@ date: 2022-05-11
 tags:
   - Community
 summary: "A look behind the scenes of founding and running the Google Developer Group Sophia-Antipolis - building a tech community in the south of France."
+themes:
+  - "Community"
 featured: false
 ---
 

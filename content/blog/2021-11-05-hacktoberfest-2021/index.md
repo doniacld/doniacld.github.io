@@ -5,6 +5,8 @@ tags:
   - opensource
   - go
 summary: "Walking through one month of my open source contributions during Hacktoberfest 2021 - overcoming fears, making first contributions, and discovering the rewarding world of open source."
+themes:
+  - "Community"
 featured: false
 ---
 

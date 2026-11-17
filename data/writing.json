@@ -6,7 +6,10 @@
     "title": "Cilium 1.20: Gateway API ExternalAuth, TCPRoute/UDPRoute, ENI IPAM for IPv6, and more!",
     "date": "2026-07-30",
     "summary": "Cilium 1.20 expands Gateway API, datapath extensibility and security.",
-    "image": "/images/writing/iso-cilium-1-20.jpg"
+    "image": "/images/writing/iso-cilium-1-20.jpg",
+    "themes": [
+      "Cloud native"
+    ]
   },
   {
     "kind": "article",
@@ -15,7 +18,11 @@
     "title": "KubeCon Europe 2026 Wrap-Up",
     "date": "2026-04-01",
     "summary": "KubeCon Europe 2026 in Amsterdam felt less like a conference focused on Kubernetes and more like a glimpse into where the cloud native ecosystem is heading next. The conversations have shifted, and Kubernetes itself is no longer the main attraction. Instead, the focus has moved to the workloads running on top of it. In this wrap-up blog, we'll take you through all the great things that happened!",
-    "image": "/images/writing/iso-kubecon-eu-2026.jpg"
+    "image": "/images/writing/iso-kubecon-eu-2026.jpg",
+    "themes": [
+      "Conferences",
+      "Cloud native"
+    ]
   },
   {
     "kind": "article",
@@ -24,7 +31,11 @@
     "title": "Community Built! Results from eBPF Summit: Hackathon Edition 2025",
     "date": "2025-12-18",
     "summary": "This year, instead of the traditional eBPF Summit, we tried something different: a global community hackathon, open to everyone, with one simple goal - build something with eBPF, Cilium, Tetragon, or Hubble. And guess what? Magic happened 🪄",
-    "image": "/images/writing/iso-ebpf-summit-hackathon-2025.jpg"
+    "image": "/images/writing/iso-ebpf-summit-hackathon-2025.jpg",
+    "themes": [
+      "eBPF",
+      "Community"
+    ]
   },
   {
     "kind": "article",
@@ -33,7 +44,11 @@
     "title": "KubeCon North America 2025 Wrap-Up: VM on Kubernetes, Cilium Ingress, Tetragon Tipping Point and Beluga Whales",
     "date": "2025-11-19",
     "summary": "KubeCon North America 2025 brought major shifts to the cloud native world. From the surprise Ingress NGINX retirement to the growing momentum around VMs on Kubernetes, this wrap-up covers it all. Dan Finneran, Nico Vibert, and Donia Chaiehloudj reflect on key announcements, trends in Kubernetes networking, community highlights like Merge-Forward, and the rise of Tetragon in production environments.",
-    "image": "/images/writing/iso-kubecon-na-2025.jpg"
+    "image": "/images/writing/iso-kubecon-na-2025.jpg",
+    "themes": [
+      "Conferences",
+      "Cloud native"
+    ]
   },
   {
     "kind": "article",
@@ -42,7 +57,11 @@
     "title": "The Dan Kohn Scholarship Application Guide: Your Fast-Track to KubeCon",
     "date": "2025-08-27",
     "summary": "At Isovalent, we support the Dan Kohn scholarship fund because we believe every perspective makes the cloud-native ecosystem better. Inclusion isn’t an afterthought; it’s how great technology—and great communities—happen. Learn more about the Dan Kohn scholarship and how to apply.",
-    "image": "/images/writing/iso-dan-kohn-scholarship.jpg"
+    "image": "/images/writing/iso-dan-kohn-scholarship.jpg",
+    "themes": [
+      "Community",
+      "Career"
+    ]
   },
   {
     "kind": "article",
@@ -51,7 +70,11 @@
     "title": "The Cilium Honeycomb: Building Diversity, Community & Technical Excellence",
     "date": "2025-04-29",
     "summary": "The Cilium ecosystem thrives on collaboration, adaptability, and purpose. Read this blog post to learn more!",
-    "image": "/images/writing/iso-cilium-honeycomb.jpg"
+    "image": "/images/writing/iso-cilium-honeycomb.jpg",
+    "themes": [
+      "Community",
+      "Cloud native"
+    ]
   },
   {
     "kind": "article",
@@ -60,7 +83,11 @@
     "title": "Cilium at Cloud Native Days France 2026",
     "date": "2026-02-25",
     "summary": "Cloud Native Days France 2026 recap: Cilium everywhere, CERN keynotes, public sector, and community....",
-    "image": "/images/writing/cilium-cndf-2026.jpg"
+    "image": "/images/writing/cilium-cndf-2026.jpg",
+    "themes": [
+      "Conferences",
+      "Cloud native"
+    ]
   },
   {
     "kind": "article",
@@ -69,7 +96,10 @@
     "title": "TinyGo setup with GoLand",
     "date": "2024-02-26",
     "summary": "Back to TinyGo after a year-long break: setting up the latest release in GoLand, and fixing what broke along the way.",
-    "image": "/images/writing/medium-tinygo-goland.jpg"
+    "image": "/images/writing/medium-tinygo-goland.jpg",
+    "themes": [
+      "Go"
+    ]
   },
   {
     "kind": "article",
@@ -78,7 +108,10 @@
     "title": "What I really really want: Salary Negotiation Bootcamp #2, Recap Day #1",
     "date": "2021-11-26",
     "summary": "A recap of day one of the 50InTech salary negotiation bootcamp, for everyone who couldn't make it.",
-    "image": "/images/writing/medium-salary-bootcamp.jpg"
+    "image": "/images/writing/medium-salary-bootcamp.jpg",
+    "themes": [
+      "Career"
+    ]
   },
   {
     "kind": "article",
@@ -87,7 +120,10 @@
     "title": "How to ace a developer's marathon interviews?",
     "date": "2020-12-14",
     "summary": "Landing a challenging, well-paid role at a company that shares your values: what I learned from a marathon of developer interviews.",
-    "image": "/images/writing/medium-marathon-interviews.jpg"
+    "image": "/images/writing/medium-marathon-interviews.jpg",
+    "themes": [
+      "Career"
+    ]
   },
   {
     "kind": "lab",
@@ -96,7 +132,11 @@
     "title": "eBPF Networking",
     "date": "2026-06-21",
     "summary": "Master kernel networking and eBPF hooks for packet processing and observability",
-    "image": "/images/writing/lab-ebpf-networking.jpg"
+    "image": "/images/writing/lab-ebpf-networking.jpg",
+    "themes": [
+      "eBPF",
+      "Cloud native"
+    ]
   },
   {
     "kind": "lab",
@@ -105,7 +145,11 @@
     "title": "Go + eBPF Development",
     "date": "2026-07-03",
     "summary": "Master the cilium/ebpf library - load programs, work with maps, and attach to network and tracing hooks",
-    "image": "/images/writing/lab-ebpf-go.jpg"
+    "image": "/images/writing/lab-ebpf-go.jpg",
+    "themes": [
+      "eBPF",
+      "Go"
+    ]
   },
   {
     "kind": "lab",
@@ -114,7 +158,11 @@
     "title": "Build an eBPF Monitoring Tool for Kubernetes",
     "date": "2026-07-03",
     "summary": "Deploy an eBPF+Go HTTP monitoring agent to Kubernetes with Grafana visualization",
-    "image": "/images/writing/lab-ebpf-k8s-monitoring.jpg"
+    "image": "/images/writing/lab-ebpf-k8s-monitoring.jpg",
+    "themes": [
+      "eBPF",
+      "Cloud native"
+    ]
   },
   {
     "kind": "translation",
@@ -124,6 +172,10 @@
     "date": "2024-01-01",
     "summary": "The French translation of ebpf.io, the home of the eBPF community: what eBPF is, how it works, and where to start.",
     "image": "/images/writing/ebpfio-fr.jpg",
-    "year_only": true
+    "year_only": true,
+    "themes": [
+      "eBPF",
+      "Community"
+    ]
   }
 ]

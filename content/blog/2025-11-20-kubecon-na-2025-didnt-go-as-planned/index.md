@@ -9,6 +9,9 @@ tags:
   - women-in-tech
 summary: "A stomach flu on arrival, a colleague presenting my Observability Day slot 20 minutes before showtime, and still one of my most meaningful KubeCons: Cloud Native University, Merge-Forward, Women in Cloud Native, and sign language."
 original_url: "https://www.linkedin.com/pulse/kubecon-na-didnt-go-exactly-planned-yet-lot-fun-donia-chaiehloudj-caqqe/"
+themes:
+  - "Conferences"
+  - "Community"
 featured: false
 draft: false
 ---

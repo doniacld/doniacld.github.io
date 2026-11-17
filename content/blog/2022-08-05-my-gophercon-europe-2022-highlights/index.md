@@ -6,6 +6,9 @@ tags:
   - public-speaking
   - career
 summary: "A detailed recap of my first conference talk experience at GopherCon Europe 2022 in Berlin - from preparation to delivery, including talks attended and amazing people met."
+themes:
+  - "Conferences"
+  - "Go"
 featured: true
 ---
 
