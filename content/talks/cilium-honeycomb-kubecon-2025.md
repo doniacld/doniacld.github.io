@@ -1,7 +1,7 @@
 ---
 title: "Cilium's Honeycomb: Cultivating Technical Excellence in a Diverse Ecosystem"
 date: 2025-04-17
-event: "KubeCon + CloudNativeCon Europe 2025"
+event: "KubeCon + CloudNativeCon Europe 2025 (CiliumCon)"
 location: "London, UK"
 summary: "Sponsored keynote celebrating the collective intelligence behind Cilium's success - diverse use cases, users, and contributors cultivating technical excellence."
 tags:
@@ -12,6 +12,7 @@ tags:
 slides_url: "https://static.sched.com/hosted_files/colocatedeventseu2025/03/CiliumCon%202025_%20Sponspored%20Keynote.pdf"
 video_url: "https://www.youtube.com/watch?v=uzUrLiXbenY"
 event_url: "https://colocatedeventseu2025.sched.com/event/1u5fB/sponsored-keynote-ciliums-honeycomb-cultivating-technical-excellence-in-a-diverse-ecosystem-donia-chaiehloudj-isovalent-at-cisco"
+audience: 200
 featured: true
 ---
 

@@ -1,0 +1,12 @@
+{{/* Returns a 1200x630 cover URL for a blog post: front matter `cover`, then cover.* in the bundle, then the first image in the post. */}}
+{{ $img := false }}
+{{ with .Params.cover }}{{ $img = $.Resources.GetMatch . }}{{ end }}
+{{ if not $img }}{{ $img = .Resources.GetMatch "cover.{png,jpg,jpeg,webp}" }}{{ end }}
+{{ if not $img }}
+  {{ range findRESubmatch `!\[[^\]]*\]\(([^)\s]+)` .RawContent -1 }}
+    {{ if not $img }}{{ with $.Resources.GetMatch (index . 1) }}{{ if ne .MediaType.SubType "svg" }}{{ $img = . }}{{ end }}{{ end }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $url := "" }}
+{{ with $img }}{{ $url = (.Fill "1200x630 Center q80 jpg").RelPermalink }}{{ end }}
+{{ return $url }}

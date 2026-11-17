@@ -69,7 +69,10 @@ source_post: "/blog/my-related-post/"
 ```
 
 **Fields:**
-- `event`: Conference or meetup name
+- `event`: Conference or meetup name. Put a sub-track in parentheses, e.g. `"KubeCon + CloudNativeCon Europe 2026 (Observability Day)"`, so the impact page counts it as the same event
+- `repos`: Public GitHub repos shown as cards on the talk page, e.g. `["doniacld/tiny-hen"]`
+- `audience`: Number of attendees (from Advocu). Summed on the impact page
+- `shared_recording`: Set to `true` when `video_url` is a full-event stream rather than your talk alone; its views are then left out of the totals. Add `&t=<seconds>s` to the URL to start the embed at your talk
 - `location`: Where the talk was given
 - `slides_url`: Link to slides (Google Slides, Speaker Deck, GitHub, etc.)
 - `video_url`: Link to video recording (YouTube, Vimeo, etc.)
@@ -170,6 +173,12 @@ hugo
 # Build with minification
 hugo --minify
 ```
+
+## Talk stats and the impact page
+
+`data/stats.json` holds Speaker Deck ids and view counts, YouTube view counts, and GitHub repo details. It is refreshed on every deploy by `scripts/fetch_stats.py`; run it locally with `python3 scripts/fetch_stats.py` to update the committed copy. Slides embed automatically for any `slides_url` on Speaker Deck, and the first slide becomes the card image when there's no recording or `cover_image`.
+
+The `/impact/` page is computed from the talks and podcasts front matter plus `data/stats.json`.
 
 ## Achievements
 

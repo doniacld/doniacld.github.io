@@ -2,7 +2,7 @@
 title: "eBPF Meets the GPU: Future of AI Infra Observability"
 date: 2026-05-21
 event: "KCD Czech & Slovak 2026"
-location: "Czech Republic"
+location: "Prague, Czech Republic"
 summary: "GPUs are the new black box. How eBPF takes observability past the CPU boundary to trace GPU runtimes and AI inference workloads, with zero code changes."
 tags:
   - eBPF
@@ -12,6 +12,8 @@ tags:
 slides_url: "https://speakerdeck.com/doniacld/kcd-czech-ebpf-meets-the-gpu-future-of-ai-infra-observability"
 video_url: "https://www.youtube.com/watch?v=3bVnCTvxnUY"
 event_url: ""
+audience: 100
+audience_estimate: true
 featured: false
 ---
 

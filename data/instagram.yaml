@@ -1,0 +1,10 @@
+# Latest Instagram posts or reels shown at the end of the homepage, newest first.
+# Refresh with: python3 scripts/fetch_instagram.py   (or paste post/reel URLs by hand; up to 6 look best).
+profile: "https://www.instagram.com/doniacld/"
+posts:
+  - "https://www.instagram.com/p/DfBDzPTDRiH/"
+  - "https://www.instagram.com/reel/DfArRh5TpL9/"
+  - "https://www.instagram.com/p/DczEbWpjRhF/"
+  - "https://www.instagram.com/p/DcmRT81DcnL/"
+  - "https://www.instagram.com/reel/DcdUTRTzwLO/"
+  - "https://www.instagram.com/reel/DcbhjoxTu2V/"

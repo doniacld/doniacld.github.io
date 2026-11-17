@@ -12,6 +12,10 @@ tags:
 slides_url: "https://speakerdeck.com/doniacld/rivieradev-an-intro-to-ebpf-with-go-the-foundation-of-modern-kubernetes-networking"
 video_url: "https://www.youtube.com/watch?v=MsTg0MGerIk"
 event_url: "https://2025.rivieradev.fr/session/623"
+repos:
+  - "doniacld/ebpf-4-gophers"
+source_post: "/blog/my-first-time-at-riviera-dev-2025/"
+audience: 20
 featured: true
 ---
 

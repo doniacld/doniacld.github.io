@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{ $k := site.Data.speaker_kit }}
+{{ $talks := (where site.RegularPages "Section" "talks").ByDate.Reverse }}
+{{ $events := slice }}{{ range $talks }}{{ with .Params.event }}{{ $events = $events | append (replaceRE `\s*\(.*\)\s*$` "" .) }}{{ end }}{{ end }}
+{{ $recorded := where $talks "Params.video_url" "!=" "" }}
+<div class="container container--xwide">
+  <header class="page-header page-header--left">
+    <h1 class="page-header__title">Speaker kit</h1>
+    <p class="talks-summary">Everything you need to invite me to your event. Reach me on <a href="{{ $k.contact }}" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </header>
+
+  <section class="pod-section kit-bio">
+    <h2 class="pod-section__title">Bio</h2>
+    {{ with $k.headshots }}
+    <div class="kit-headshots">
+      {{ range . }}<a href="{{ .file }}" download><img src="{{ .thumb | default .file }}" alt="{{ .alt }}" width="200" height="260" loading="lazy"></a>{{ end }}
+    </div>
+    <p class="pod-section__intro">Click a headshot to download it.</p>
+    {{ end }}
+    <h3 class="kit-name">{{ $k.name }}</h3>
+    <p class="kit-headline">{{ $k.headline }}</p>
+    <div class="kit-copy">
+      <div class="kit-copy__head"><h4>Short bio</h4><button type="button" class="filter-chip" data-copy="short">Copy</button></div>
+      <p id="bio-short">{{ $k.short_bio }}</p>
+    </div>
+    <div class="kit-copy">
+      <div class="kit-copy__head"><h4>Long bio</h4><button type="button" class="filter-chip" data-copy="long">Copy</button></div>
+      <div id="bio-long" class="kit-copy__body">{{ $k.long_bio | markdownify }}</div>
+    </div>
+  </section>
+
+  <section class="pod-section">
+    <h2 class="pod-section__title">Topics I'm happy to speak on</h2>
+    <ul class="kit-list">{{ range $k.topics }}<li>{{ . }}</li>{{ end }}</ul>
+    <h3 class="kit-sub">Formats</h3>
+    <ul class="kit-list">{{ range $k.formats }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+
+  <section class="pod-section">
+    <h2 class="pod-section__title">Where I've spoken</h2>
+    <p class="pod-section__intro">{{ len $talks }} talks at {{ len ($events | uniq) }} events, {{ len $recorded }} with a recording. See them all on the <a href="/talks/">talks page</a> and the numbers on the <a href="/impact/">impact page</a>.</p>
+    <ul class="kit-events">{{ range $events | uniq }}<li>{{ . }}</li>{{ end }}</ul>
+  </section>
+
+  <section class="pod-section">
+    <h2 class="pod-section__title">Recent recordings</h2>
+    <div class="talk-grid">{{ range first 3 $recorded }}{{ partial "card-talk.html" . }}{{ end }}</div>
+  </section>
+
+  {{ with $k.photos }}
+  <section class="pod-section">
+    <h2 class="pod-section__title">Photos</h2>
+    <p class="pod-section__intro">{{ len . }} photos from stages and conferences. Click any photo to download the original.</p>
+    <div class="kit-photos">
+      {{ range . }}<figure><a href="{{ .file }}" download><img src="{{ .thumb | default .file }}" alt="{{ .caption }}" loading="lazy"></a><figcaption>{{ .caption }}</figcaption></figure>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const el = document.getElementById('bio-' + b.dataset.copy);
+  const text = [...el.querySelectorAll('p')].map(p => p.innerText).join('\n\n') || el.innerText;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); } catch (e) {}
+}));
+</script>
+{{ end }}

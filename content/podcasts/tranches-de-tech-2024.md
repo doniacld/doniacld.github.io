@@ -14,6 +14,7 @@ video_url: ""
 episode_url: "https://open.spotify.com/episode/254mf8Rdphv6cD68xNNu8O"
 cover_image: "/images/podcasts/tranches-de-tech.png"
 role: "guest"
+category: "guest"
 featured: false
 source_post: ""
 draft: false

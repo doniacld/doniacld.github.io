@@ -12,6 +12,8 @@ slides_url: "https://speakerdeck.com/doniacld/ebpf-hookpoint-gotchas-why-your-pr
 video_url: "https://mirror.as35701.net/video.fosdem.org/2026/h1308/8GVBN7-ebpf-hooks-gotchas.mp4"
 event_url: "https://fosdem.org/2026/schedule/event/8GVBN7-ebpf-hooks-gotchas/"
 cover_image: "/images/talks/fosdem-2026-ebpf-gotchas.png"
+audience: 148
+audience_estimate: true
 featured: true
 ---
 

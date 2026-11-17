@@ -1,12 +1,15 @@
-<article class="post-card">
-  <a href="{{ .Permalink }}" class="post-card__link">
-    <h2 class="post-card__title">{{ .Title }}</h2>
-    <p class="post-card__summary">
-      {{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 200 }}{{ end }}
-    </p>
-    <div class="post-card__meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      <span class="post-card__author">· {{ .Site.Params.author | default "Donia Chaiehloudj" }}</span>
+{{ $cover := partial "post-cover.html" . }}
+<article class="post-card{{ if $cover }} post-card--cover{{ end }}">
+  <a href="{{ .RelPermalink }}" class="post-card__link">
+    {{ with $cover }}<img class="post-card__cover" src="{{ . }}" alt="" width="1200" height="630" loading="lazy" decoding="async">{{ end }}
+    <div class="post-card__text">
+      <h2 class="post-card__title">{{ .Title }}</h2>
+      <p class="post-card__summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 200 }}{{ end }}</p>
+      <div class="post-card__meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        <span class="post-card__author">· {{ site.Params.author | default "Donia Chaiehloudj" }}</span>
+      </div>
+      {{ with .Params.tags }}<div class="post-card__tags">{{ range first 3 . }}<span class="tag tag--small">{{ . }}</span>{{ end }}</div>{{ end }}
     </div>
   </a>
 </article>

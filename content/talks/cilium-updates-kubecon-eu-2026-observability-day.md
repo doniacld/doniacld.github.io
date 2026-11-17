@@ -1,7 +1,7 @@
 ---
 title: "Cilium Updates: What's New in Cilium 1.19"
 date: 2026-03-23
-event: "Observability Day, KubeCon + CloudNativeCon Europe 2026"
+event: "KubeCon + CloudNativeCon Europe 2026 (Observability Day)"
 location: "Amsterdam, Netherlands"
 summary: "Four new observability and networking features in Cilium 1.19, the release marking the project's 10th anniversary: IP tracing, flow log aggregation, encryption status filtering, and VRRP/IGMP support."
 tags:
@@ -12,6 +12,10 @@ tags:
 slides_url: "https://speakerdeck.com/doniacld/kubecon-eu-2026-observability-day-cilium-updates"
 video_url: "https://www.youtube.com/watch?v=XpMWqeAey1Q"
 event_url: ""
+shared_recording: true
+repos:
+  - "doniacld/kc26-obs-day-cilium-1-19"
+audience: 200
 featured: false
 ---
 

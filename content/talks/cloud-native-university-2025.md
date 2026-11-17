@@ -12,6 +12,9 @@ tags:
 slides_url: "https://speakerdeck.com/doniacld/cloud-native-university-na-2025-from-squire-to-network-knight-defending-the-kubernetes-castle-the-cloud-native-way"
 video_url: "https://www.youtube.com/watch?v=RF1s01w7YNE"
 event_url: "https://colocatedeventsna2025.sched.com/event/28D0X/from-squire-to-network-knight-defending-the-kubernetes-castle-the-cloud-native-way-donia-chaiehloudj-isovalent-at-cisco"
+source_post: "/blog/kubecon-na-2025-didnt-go-as-planned/"
+audience: 200
+audience_estimate: true
 featured: true
 ---
 

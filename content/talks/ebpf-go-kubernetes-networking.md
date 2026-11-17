@@ -14,6 +14,9 @@ slides_url: "https://speakerdeck.com/doniacld/ctencf-ebpf-and-go-the-core-of-mod
 video_url: ""
 event_url: "https://community.cncf.io/events/details/cncf-women-in-cloud-native-presents-women-in-cncf-presents-ctencf-celebration-meetup/"
 cover_image: "/images/talks/ctencf-celebration-2025.png"
+repos:
+  - "doniacld/ebpf-4-gophers"
+audience: 35
 featured: true
 ---
 

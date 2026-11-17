@@ -10,8 +10,10 @@ tags:
   - Women in Tech
 slides_url: "https://www.canva.com/design/DAE5M3gtYbw/zXIc41-psfOYjwx1XsA74w/view"
 video_url: "https://www.youtube.com/watch?v=2v91Rff4Ipk"
+repos:
+  - "doniacld/tinygo-discovery"
 featured: false
-source_post: "/blog/2022-08-05-my-gophercon-europe-2022-highlights/"
+source_post: "/blog/my-gophercon-europe-2022-highlights/"
 ---
 
 My first ever tech talk! This was a great first step into public speaking, delivered remotely for the Women Techmakers Berlin community.

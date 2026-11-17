@@ -1,0 +1,23 @@
+# Podcasts I produce or host. Episodes with `show: <key>` in their front matter are listed under the show.
+- key: what06
+  name: "WHAT06"
+  role: "Producer & host"
+  work: "Sourcing guests, writing the scripts, hosting and editing."
+  description: "Un podcast inspirant pour lycéennes, parents et marraines : mentorat, orientation scolaire et professionnelle, avec la mini-série Tech4Elles."
+  image: "/images/podcasts/what06-show.jpg"
+  youtube: "https://www.youtube.com/playlist?list=PLm0sc9fbNh5R8wS3VGqbbmmldXvWR-DJ7"
+  teaser: "rDK49rTrJVY"   # YouTube Short id, shown in the show card
+  spotify: "https://open.spotify.com/show/6Fymz8tV8KEEX4qiBf13w1"
+  instagram: ""
+  linkedin: "https://www.linkedin.com/company/what06/"
+  website: "https://what06.fr/"
+- key: apricot
+  name: "Apricot Pod"
+  role: "Producer"
+  work: ""
+  description: "Apricot is an NGO that helps talented engineers from Gaza, Palestine and all of MENA find meaningful work in tech. The podcast highlights the people finding ways to overcome unimaginable obstacles."
+  image: "/images/podcasts/apricot-pod.jpg"
+  spotify: "https://open.spotify.com/show/2VJk29LX5XybwgqHE8oBle"
+  instagram: "https://www.instagram.com/apricot_international/"
+  linkedin: "https://www.linkedin.com/company/apricotint/"
+  website: "https://apricotinternational.org/"

@@ -1,0 +1,273 @@
+{
+  "github": {
+    "doniacld/charmify": {
+      "description": "A habit tracker using Charm CLI libs",
+      "language": "Go",
+      "stars": 3,
+      "url": "https://github.com/doniacld/charmify"
+    },
+    "doniacld/cilium-gophers-demo": {
+      "description": "This is a demo of Cilium Network Policy in gopherland.",
+      "language": "Makefile",
+      "stars": 0,
+      "url": "https://github.com/doniacld/cilium-gophers-demo"
+    },
+    "doniacld/ebpf-4-gophers": {
+      "description": "A place to start with eBPF and Go 🐝",
+      "language": "Go",
+      "stars": 11,
+      "url": "https://github.com/doniacld/ebpf-4-gophers"
+    },
+    "doniacld/ebpf-go-lab": {
+      "description": "",
+      "language": "Go",
+      "stars": 0,
+      "url": "https://github.com/doniacld/ebpf-go-lab"
+    },
+    "doniacld/ebpf-k8s-monitoring-lab": {
+      "description": "",
+      "language": "C",
+      "stars": 0,
+      "url": "https://github.com/doniacld/ebpf-k8s-monitoring-lab"
+    },
+    "doniacld/ebpf-networking-lab": {
+      "description": "Programs used in the ebpf-networking Isovalent lab.",
+      "language": "C",
+      "stars": 0,
+      "url": "https://github.com/doniacld/ebpf-networking-lab"
+    },
+    "doniacld/gh26-tetragon": {
+      "description": "Who's watching the agents? Tetragon catches what AI-written code does at runtime (GitHub Universe 2026 demo)",
+      "language": "Go",
+      "stars": 7,
+      "url": "https://github.com/doniacld/gh26-tetragon"
+    },
+    "doniacld/gophercon26-obs-code2kernel": {
+      "description": "",
+      "language": "Go",
+      "stars": 1,
+      "url": "https://github.com/doniacld/gophercon26-obs-code2kernel"
+    },
+    "doniacld/kc26-cilium-1-19-ipv6-l2-announcement": {
+      "description": "",
+      "language": "Shell",
+      "stars": 0,
+      "url": "https://github.com/doniacld/kc26-cilium-1-19-ipv6-l2-announcement"
+    },
+    "doniacld/kc26-cilium-1-19-ipv6-networking": {
+      "description": "",
+      "language": "Makefile",
+      "stars": 0,
+      "url": "https://github.com/doniacld/kc26-cilium-1-19-ipv6-networking"
+    },
+    "doniacld/kc26-obs-day-cilium-1-19": {
+      "description": "Observability Day Cilium 1.19 Updates",
+      "language": "Shell",
+      "stars": 0,
+      "url": "https://github.com/doniacld/kc26-obs-day-cilium-1-19"
+    },
+    "doniacld/tiny-hen": {
+      "description": "This project holds all the needed code to build a monitoring system for a henhouse.",
+      "language": "Go",
+      "stars": 19,
+      "url": "https://github.com/doniacld/tiny-hen"
+    },
+    "doniacld/tinygo-discovery": {
+      "description": "A repository to explore TinyGo features.",
+      "language": "Go",
+      "stars": 10,
+      "url": "https://github.com/doniacld/tinygo-discovery"
+    }
+  },
+  "speakerdeck": {
+    "a-la-decouverte-de-go": {
+      "id": "da76290a16b34a2c948672165a2b8867",
+      "views": 222
+    },
+    "aladdin-and-the-ebpf-lamp-travel-in-the-kernel": {
+      "id": "7820c68ccc5f49e8836e11d3697921c4",
+      "views": 220
+    },
+    "an-intro-to-ebpf-with-go-the-foundation-of-modern-kubernetes-networking": {
+      "id": "311855001e49401b8f029f24a178bc53",
+      "views": 218
+    },
+    "build-a-glamorous-habit-tracker-using-charm-cli": {
+      "id": "19b7719195dc410791ac3b444ed85e0e",
+      "views": 251
+    },
+    "cloud-native-university-na-2025-from-squire-to-network-knight-defending-the-kubernetes-castle-the-cloud-native-way": {
+      "id": "db3a710b17af4e2188152cf7adfdd912",
+      "views": 173
+    },
+    "ctencf-ebpf-and-go-the-core-of-modern-kubernetes-networking": {
+      "id": "265ef20685aa4a5dadedfc9f86fc4fdd",
+      "views": 125
+    },
+    "dos-and-donts-moving-to-go-microservices-architecture": {
+      "id": "8ad0cd0d1f5946b1a3e91ba39e00b5b8",
+      "views": 154
+    },
+    "dos-and-donts-moving-to-go-microservices-architecture-266cc82e-5b09-4fe3-8642-20a3f1d5f5bc": {
+      "id": "e3d37801af264704ba20848d8ba1fe82",
+      "views": 295
+    },
+    "ebpf-hookpoint-gotchas-why-your-program-fires-or-fails-in-unexpected-ways": {
+      "id": "73347393c6454d6e8d0afbd5549e5f8c",
+      "views": 98
+    },
+    "github-universe-2026-whos-watching-the-agents-what-ai-code-does-in-production-tetragon": {
+      "id": "51782280fe05467b885debe043234000",
+      "views": 29
+    },
+    "gophercon-2026-inside-out-observing-go-from-code-to-kernel": {
+      "id": "9a6f2db07a3b422ca40ab00dcd5af3b6",
+      "views": 39
+    },
+    "kcd-czech-ebpf-meets-the-gpu-future-of-ai-infra-observability": {
+      "id": "8daf4fabdee44da196e7ea2610228a38",
+      "views": 214
+    },
+    "kubecon-eu-2026-isovalent-booth-session-when-ipv6-only-cluster-meets-the-real-internet": {
+      "id": "0311406d78624b5c9cd3d55f16fcab88",
+      "views": 45
+    },
+    "kubecon-eu-2026-isovalent-booth-session-who-owns-this-ip-debugging-l2-in-kubernetes": {
+      "id": "255a38e0754c4174a32a875019181667",
+      "views": 51
+    },
+    "kubecon-eu-2026-observability-day-cilium-updates": {
+      "id": "8ce754d9f8634c9ca36b5850a9cde33d",
+      "views": 55
+    },
+    "rivieradev-an-intro-to-ebpf-with-go-the-foundation-of-modern-kubernetes-networking": {
+      "id": "cb5abc9bc5574249b7da598661332139",
+      "views": 126
+    },
+    "save-cpu-cycles-with-ebpf": {
+      "id": "aab22a7d76a94317a133fe38da8bd9d1",
+      "views": 15
+    },
+    "securing-networks-with-ebpf-magic": {
+      "id": "98ef8bb5e97f4f149e4fd60e4d616964",
+      "views": 102
+    },
+    "tinygo-getting-the-upper-hen-gophercon-2022": {
+      "id": "b1979825f05e4be6a4921276b126e49d",
+      "views": 350
+    },
+    "tinygo-getting-the-upper-hen-gopherconuk-2022": {
+      "id": "f52ec0ce71c44fc08a3d4c8ade61e6c7",
+      "views": 872
+    },
+    "tinygo-getting-the-upper-hen-gowest-conf-2022": {
+      "id": "d22bd0b914474440a802d13af15f4f79",
+      "views": 206
+    }
+  },
+  "updated": "2026-11-17",
+  "youtube": {
+    "2fL_HP9E28s": {
+      "views": 105
+    },
+    "2v91Rff4Ipk": {
+      "views": 310
+    },
+    "3bVnCTvxnUY": {
+      "views": 48
+    },
+    "ATIfZY96Qes": {
+      "views": 172
+    },
+    "BM2kW7gmGn4": {
+      "views": 177
+    },
+    "BNdsDnrjx8Q": {
+      "views": 1088
+    },
+    "CFEqXwOoB-k": {
+      "views": 327
+    },
+    "CHdu0ui0zcw": {
+      "views": 482
+    },
+    "CJtlUdmDho4": {
+      "views": 7
+    },
+    "D2ljKbJvnG0": {
+      "views": 15
+    },
+    "D46NzhBoQC0": {
+      "views": 3273
+    },
+    "ErvEof11n8Q": {
+      "views": 122
+    },
+    "M4xDNm8q6xg": {
+      "views": 2502
+    },
+    "MsTg0MGerIk": {
+      "views": 78
+    },
+    "RF1s01w7YNE": {
+      "views": 99
+    },
+    "Sk1mhWmcVhE": {
+      "views": 380
+    },
+    "WmvvKN7fDhU": {
+      "views": 630
+    },
+    "WsKLOXFaB-0": {
+      "views": 328
+    },
+    "XM-7bvUWYCc": {
+      "views": 192
+    },
+    "XpMWqeAey1Q": {
+      "views": 177
+    },
+    "Yu4FT1O3vPo": {
+      "views": 1846
+    },
+    "ZXY7GPcqoJQ": {
+      "views": 162
+    },
+    "bUaN--Uiuto": {
+      "views": 113
+    },
+    "cee69j0wcSk": {
+      "views": 34
+    },
+    "eBJdaY6hLoU": {
+      "views": 54
+    },
+    "eVMxXkdo6AU": {
+      "views": 231
+    },
+    "evNGYFT2vpQ": {
+      "views": 161
+    },
+    "gIMgEY-zWX0": {
+      "views": 1912
+    },
+    "ksYr-VUzVd4": {
+      "views": 397
+    },
+    "nsA0XVygyLk": {
+      "views": 48
+    },
+    "q1V-2LDCQC4": {
+      "views": 80
+    },
+    "tenmAxuz0tA": {
+      "views": 357
+    },
+    "uzUrLiXbenY": {
+      "views": 76
+    },
+    "y5KPifzpYUY": {
+      "views": 187
+    }
+  }
+}

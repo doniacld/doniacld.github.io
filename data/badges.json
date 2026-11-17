@@ -1,0 +1,102 @@
+[
+  {
+    "id": "c4b85674-6d1d-4d2c-85a3-be45cb103310",
+    "name": "eBPF + Go Development",
+    "issuer": "Isovalent",
+    "issued": "2026-07-05",
+    "expires": "",
+    "category": "learning",
+    "image": "/images/badges/ebpf-go-development.png",
+    "url": "https://www.credly.com/badges/c4b85674-6d1d-4d2c-85a3-be45cb103310/public_url"
+  },
+  {
+    "id": "1200747c-a167-4cca-9b97-e9adbbdddf4d",
+    "name": "eBPF Networking",
+    "issuer": "Isovalent",
+    "issued": "2026-07-05",
+    "expires": "",
+    "category": "learning",
+    "image": "/images/badges/ebpf-networking.png",
+    "url": "https://www.credly.com/badges/1200747c-a167-4cca-9b97-e9adbbdddf4d/public_url"
+  },
+  {
+    "id": "6794cd51-f417-4c13-bceb-4794e24aa3bd",
+    "name": "LFC102: Inclusive Open Source Community Orientation",
+    "issuer": "The Linux Foundation",
+    "issued": "2026-04-02",
+    "expires": "",
+    "category": "learning",
+    "image": "/images/badges/lfc102-inclusive-open-source-community-orientation.png",
+    "url": "https://www.credly.com/badges/6794cd51-f417-4c13-bceb-4794e24aa3bd/public_url"
+  },
+  {
+    "id": "faddbc62-0cc5-4b4a-939a-b724328cd716",
+    "name": "Observability Day EU 2026 Speaker Badge",
+    "issuer": "The Linux Foundation",
+    "issued": "2026-03-31",
+    "expires": "",
+    "category": "speaker",
+    "image": "/images/badges/observability-day-eu-2026-speaker-badge.png",
+    "url": "https://www.credly.com/badges/faddbc62-0cc5-4b4a-939a-b724328cd716/public_url"
+  },
+  {
+    "id": "cbde6a1a-1f32-4fe4-b993-0174f6c9c4a6",
+    "name": "Cilium IPv6 Networking and Observability",
+    "issuer": "Isovalent",
+    "issued": "2026-03-18",
+    "expires": "",
+    "category": "learning",
+    "image": "/images/badges/cilium-ipv6-networking-and-observability.png",
+    "url": "https://www.credly.com/badges/cbde6a1a-1f32-4fe4-b993-0174f6c9c4a6/public_url"
+  },
+  {
+    "id": "2e4dfd4f-d60f-42d1-b6ce-d8da4aeb1c4c",
+    "name": "Cloud Native University NA 2025 Speaker Badge",
+    "issuer": "The Linux Foundation",
+    "issued": "2025-11-25",
+    "expires": "",
+    "category": "speaker",
+    "image": "/images/badges/cloud-native-university-na-2025-speaker-badge.png",
+    "url": "https://www.credly.com/badges/2e4dfd4f-d60f-42d1-b6ce-d8da4aeb1c4c/public_url"
+  },
+  {
+    "id": "d77fdee1-5d1e-496e-9c81-99f3fd57f397",
+    "name": "Observability Day NA 2025 Speaker Badge",
+    "issuer": "The Linux Foundation",
+    "issued": "2025-11-25",
+    "expires": "",
+    "category": "speaker",
+    "image": "/images/badges/observability-day-na-2025-speaker-badge.png",
+    "url": "https://www.credly.com/badges/d77fdee1-5d1e-496e-9c81-99f3fd57f397/public_url"
+  },
+  {
+    "id": "99147195-d044-4c5d-bf29-edf62e6bc4e0",
+    "name": "CiliumCon NA 2025 Program Committee Member Badge",
+    "issuer": "The Linux Foundation",
+    "issued": "2025-08-21",
+    "expires": "",
+    "category": "program-committee",
+    "image": "/images/badges/ciliumcon-na-2025-program-committee-member-badge.png",
+    "url": "https://www.credly.com/badges/99147195-d044-4c5d-bf29-edf62e6bc4e0/public_url"
+  },
+  {
+    "id": "2b5e0f18-be86-48dd-95f8-a7103d292490",
+    "name": "CiliumCon EU 2025 Speaker Badge",
+    "issuer": "The Linux Foundation",
+    "issued": "2025-04-15",
+    "expires": "",
+    "category": "speaker",
+    "image": "/images/badges/ciliumcon-eu-2025-speaker-badge.png",
+    "url": "https://www.credly.com/badges/2b5e0f18-be86-48dd-95f8-a7103d292490/public_url"
+  },
+  {
+    "id": "bc15cca0-239c-4ae0-b2f3-45caa37b7bee",
+    "name": "Cilium Getting Started",
+    "issuer": "Isovalent",
+    "issued": "2023-01-02",
+    "expires": "",
+    "category": "learning",
+    "image": "/images/badges/cilium-getting-started.png",
+    "url": "https://www.credly.com/badges/bc15cca0-239c-4ae0-b2f3-45caa37b7bee/public_url"
+  }
+]

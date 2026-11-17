@@ -1,0 +1,50 @@
+# Edit freely. Headshots and photos: put files in static/images/speaker-kit/ and list them here.
+contact: "https://www.linkedin.com/in/donia-chaiehloudj/"
+name: "Donia Chaiehloudj"
+headline: "Software Engineer at Isovalent (Cisco) · co-author of Learn Go with Pocket-Sized Projects"
+short_bio: >-
+  Donia Chaiehloudj is a Software Engineer at Isovalent (Cisco), working at the intersection of open source,
+  cloud-native technologies, and developer communities. With 10 years of software engineering experience, she
+  specialises in Go, Kubernetes, eBPF, and Cilium. A published author, international conference speaker, and
+  community organiser, she is passionate about making complex technologies accessible and helping others learn,
+  contribute, and grow.
+long_bio: |
+  Donia Chaiehloudj is a Software Engineer at Isovalent (Cisco), where she combines her technical expertise with her passion for open source, developer education, and community building.
+
+  With 10 years of experience in software engineering, she has worked across various industries and technologies, from backend development and distributed systems to cloud-native networking and security. Her technical interests include Go, Kubernetes, eBPF, Cilium, and Linux, with a particular enthusiasm for exploring how systems work under the hood.
+
+  She is the co-author of Learn Go with Pocket-Sized Projects (Manning) and a regular speaker at international conferences, including KubeCon, GopherCon, and FOSDEM, where she enjoys turning complex technical concepts into practical, engaging learning experiences.
+
+  Beyond engineering, Donia is actively involved in growing developer communities. She organises meetups and conferences, mentors aspiring technologists, and advocates for greater diversity and inclusion in tech.
+headshots:
+  - file: "/images/speaker-kit/donia-chaiehloudj-headshot.jpg"
+    thumb: "/images/speaker-kit/donia-chaiehloudj-headshot-web.jpg"
+    alt: "Donia Chaiehloudj, portrait in a white shirt on a dark background"
+  - file: "/images/speaker-kit/donia-chaiehloudj-informal.jpg"
+    thumb: "/images/speaker-kit/donia-chaiehloudj-informal-web.jpg"
+    alt: "Donia Chaiehloudj, informal portrait outdoors"
+topics:
+  - "eBPF: 101 and more advanced topics to build real tools, eBPF for observability and AI"
+  - "Runtime security"
+  - "Observability and performance at the kernel level"
+  - "Kubernetes networking (IPv6 :D) and Cilium"
+  - "Anything related to Go"
+  - "Community building"
+formats:
+  - "Keynotes and conference talks (25 to 45 minutes)"
+  - "Hands-on workshops (up to 3 hours)"
+  - "Panels, podcasts and live streams"
+  - "In English or French"
+photos:
+  - file: "/images/speaker-kit/containerdays-2022.jpg"
+    thumb: "/images/speaker-kit/containerdays-2022-web.jpg"
+    caption: "ContainerDays 2022, Hamburg"
+  - file: "/images/speaker-kit/riviera-dev.jpg"
+    thumb: "/images/speaker-kit/riviera-dev-web.jpg"
+    caption: "Riviera DEV, Sophia Antipolis"
+  - file: "/images/moments/gophercon-eu-2022-stage.jpg"
+    caption: "GopherCon Europe 2022, Berlin"
+  - file: "/images/moments/kubecon-na-2025-cnu.jpg"
+    caption: "Cloud Native University, KubeCon NA 2025, Atlanta"
+  - file: "/images/moments/riviera-dev-2025-stage.jpg"
+    caption: "Riviera Dev 2025, Sophia Antipolis"

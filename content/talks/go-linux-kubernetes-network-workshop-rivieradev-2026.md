@@ -10,9 +10,12 @@ tags:
   - networking
   - linux
   - workshop
-slides_url: ""
+slides_url: "https://docs.google.com/presentation/d/1UV80qwr0bwbs4OHTqgx-5i9XXpyb6LviZE3R2YLLyqU/edit"
 video_url: ""
 event_url: "https://rivieradev.fr/talks"
+audience: 12
+format: "workshop"
+cover_image: "/images/talks/rivieradev-2026-workshop-cover.jpg"
 featured: false
 ---
 

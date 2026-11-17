@@ -1,0 +1,115 @@
+{{ define "main" }}
+{{ $talks := (where site.RegularPages "Section" "talks").ByDate }}
+{{ $podcasts := where site.RegularPages "Section" "podcasts" }}
+{{ $stats := site.Data.stats | default dict }}
+{{ $events := slice }}{{ $countries := slice }}{{ $decks := slice }}{{ $videos := slice }}{{ $repos := slice }}
+{{ $audience := 0 }}{{ $withAudience := 0 }}{{ $estCount := 0 }}{{ $online := 0 }}
+{{ $byYear := dict }}
+{{ range $talks }}
+  {{ $m := partial "talk-media.html" . }}
+  {{ $y := .Date.Format "2006" }}
+  {{ $row := index $byYear $y | default (dict "talks" 0 "events" slice "audience" 0 "slideViews" 0) }}
+  {{ with $m.eventKey }}{{ $events = $events | append . }}{{ end }}
+  {{ if $m.online }}{{ $online = add $online 1 }}{{ else }}{{ $countries = $countries | append $m.country }}{{ end }}
+  {{ with $m.audience }}{{ $audience = add $audience . }}{{ $withAudience = add $withAudience 1 }}{{ if $m.audienceEst }}{{ $estCount = add $estCount 1 }}{{ end }}{{ end }}
+  {{ $rowSlides := 0 }}
+  {{ with $m.sdSlug }}{{ if not (in $decks .) }}{{ $decks = $decks | append . }}{{ $rowSlides = $m.sdViews }}{{ end }}{{ end }}
+  {{ if $m.ytViews }}{{ if not (in $videos $m.ytId) }}{{ $videos = $videos | append $m.ytId }}{{ end }}{{ end }}
+  {{ range $m.repos }}{{ $repos = $repos | append . }}{{ end }}
+  {{ $byYear = merge $byYear (dict $y (dict
+      "talks" (add $row.talks 1)
+      "events" ($row.events | append $m.eventKey)
+      "audience" (add $row.audience $m.audience)
+      "slideViews" (add $row.slideViews $rowSlides))) }}
+{{ end }}
+{{ range $podcasts }}{{ range .Params.repos }}{{ $repos = $repos | append . }}{{ end }}{{ end }}
+{{ $events = $events | uniq }}{{ $countries = $countries | uniq }}{{ $repos = $repos | uniq }}
+{{ $slideViews := 0 }}{{ range $decks }}{{ with index ($stats.speakerdeck | default dict) . }}{{ $slideViews = add $slideViews (.views | default 0) }}{{ end }}{{ end }}
+{{ $videoViews := 0 }}{{ range $videos }}{{ with index ($stats.youtube | default dict) . }}{{ $videoViews = add $videoViews (.views | default 0) }}{{ end }}{{ end }}
+{{ $stars := 0 }}{{ range $repos }}{{ with index ($stats.github | default dict) . }}{{ $stars = add $stars (.stars | default 0) }}{{ end }}{{ end }}
+{{ $first := index $talks 0 }}
+{{ $echo := where $podcasts "Params.podcast" "eCHO - eBPF & Cilium Office Hours" }}
+{{ $maxTalks := 1 }}{{ range $y, $r := $byYear }}{{ if gt $r.talks $maxTalks }}{{ $maxTalks = $r.talks }}{{ end }}{{ end }}
+
+<div class="container container--xwide">
+  <header class="page-header page-header--left">
+    <h1 class="page-header__title">Impact</h1>
+    <p class="talks-summary">What I've shared since my first talk in {{ $first.Date.Format "January 2006" }}: talks, workshops and panels, podcasts and live streams, and the code that goes with them.</p>
+  </header>
+
+  <section class="kpi-row" aria-label="Headline numbers">
+    <div class="kpi kpi--hero"><div class="kpi__label">People in the room for my talks</div><div class="kpi__value">{{ if $audience }}{{ if $estCount }}≈{{ end }}{{ lang.FormatNumber 0 $audience }}{{ else }}–{{ end }}</div>
+      <div class="kpi__note">{{ if $audience }}Counted for {{ $withAudience }} of {{ len $talks }} talks{{ with $estCount }}; {{ . }} are estimates{{ end }}. Session audience, not conference attendance.{{ else }}Audience numbers not added yet{{ end }}</div></div>
+    <div class="kpi"><div class="kpi__label">Talks, workshops and panels</div><div class="kpi__value">{{ len $talks }}</div></div>
+    <div class="kpi"><div class="kpi__label">Events</div><div class="kpi__value">{{ len $events }}</div></div>
+    <div class="kpi"><div class="kpi__label">Countries</div><div class="kpi__value">{{ len $countries }}</div><div class="kpi__note">plus {{ $online }} online</div></div>
+    <div class="kpi"><div class="kpi__label">Slide views on Speaker Deck</div><div class="kpi__value">{{ lang.FormatNumber 0 $slideViews }}</div><div class="kpi__note">{{ len $decks }} decks</div></div>
+    <div class="kpi"><div class="kpi__label">Talk recording views</div><div class="kpi__value">{{ lang.FormatNumber 0 $videoViews }}</div><div class="kpi__note">{{ len $videos }} recordings of my talk alone</div></div>
+    <div class="kpi"><div class="kpi__label">Podcasts and live streams</div><div class="kpi__value">{{ len $podcasts }}</div><div class="kpi__note">incl. {{ len $echo }} eCHO episodes</div></div>
+    <div class="kpi"><div class="kpi__label">Years speaking</div><div class="kpi__value">{{ add (sub now.Year $first.Date.Year) 1 }}</div><div class="kpi__note">since {{ $first.Date.Year }}</div></div>
+    <div class="kpi"><div class="kpi__label">Demo repositories</div><div class="kpi__value">{{ len $repos }}</div><div class="kpi__note">★ {{ $stars }} on GitHub</div></div>
+  </section>
+
+  {{ $c := site.Data.community }}
+  {{ $cPast := slice }}{{ range $c.events }}{{ if not ((time .date).After now) }}{{ $cPast = $cPast | append . }}{{ end }}{{ end }}
+  {{ $cPeople := 0 }}{{ range $cPast }}{{ $cPeople = add $cPeople (.people | default 0) }}{{ end }}
+  {{ $pc := add (len (where (site.Data.badges | default slice) "category" "program-committee")) (len (site.Data.program_committees.items | default slice)) }}
+  {{ $writing := add (len (where site.RegularPages "Section" "blog")) (len (where (site.Data.writing | default slice) "kind" "article")) }}
+  <h2 class="impact-chart__title">Community and writing</h2>
+  <section class="kpi-row" aria-label="Community and writing numbers" style="margin-top: 0">
+    <div class="kpi"><div class="kpi__label">Community events organized</div><div class="kpi__value">{{ len $cPast }}</div><div class="kpi__note"><a href="/community/">{{ lang.FormatNumber 0 $cPeople }} people registered</a></div></div>
+    <div class="kpi"><div class="kpi__label">Program committees</div><div class="kpi__value">{{ $pc }}</div><div class="kpi__note"><a href="/badges/">see badges</a></div></div>
+    <div class="kpi"><div class="kpi__label">Articles</div><div class="kpi__value">{{ $writing }}</div><div class="kpi__note"><a href="/writing/">blog, Isovalent, Cilium, Medium</a></div></div>
+    <div class="kpi"><div class="kpi__label">Hands-on labs</div><div class="kpi__value">{{ len (where (site.Data.writing | default slice) "kind" "lab") }}</div><div class="kpi__note">on Isovalent Labs</div></div>
+  </section>
+
+  <section class="impact-chart" aria-labelledby="per-year-title">
+    <h2 id="per-year-title" class="impact-chart__title">Talks per year</h2>
+    <div class="bar-chart" role="img" aria-label="Talks per year; exact values in the table below">
+      {{ range $y, $r := $byYear }}
+      <div class="bar-chart__col" tabindex="0" data-tip="{{ $y }}: {{ $r.talks }} talk{{ if ne $r.talks 1 }}s{{ end }} at {{ len ($r.events | uniq) }} event{{ if ne (len ($r.events | uniq)) 1 }}s{{ end }}">
+        <div class="bar-chart__track"><div class="bar-chart__bar" style="height: {{ div (mul $r.talks 100.0) $maxTalks }}%"></div></div>
+        <div class="bar-chart__label">{{ $y }}</div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+
+  <section aria-labelledby="table-title">
+    <h2 id="table-title" class="impact-chart__title">Year by year</h2>
+    <div class="table-scroll">
+      <table class="impact-table">
+        <thead><tr><th scope="col">Year</th><th scope="col" class="num">Talks</th><th scope="col" class="num">Events</th><th scope="col" class="num">Audience</th><th scope="col" class="num">Slide views</th></tr></thead>
+        <tbody>
+          {{ range $y, $r := $byYear }}
+          <tr><th scope="row">{{ $y }}</th><td class="num">{{ $r.talks }}</td><td class="num">{{ len ($r.events | uniq) }}</td><td class="num">{{ with $r.audience }}{{ lang.FormatNumber 0 . }}{{ else }}–{{ end }}</td><td class="num">{{ lang.FormatNumber 0 $r.slideViews }}</td></tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="all-title">
+    <h2 id="all-title" class="impact-chart__title">Every talk</h2>
+    <div class="table-scroll">
+      <table class="impact-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Talk</th><th scope="col">Event</th><th scope="col" class="num">Audience</th><th scope="col" class="num">Slide views</th><th scope="col" class="num">Video views</th></tr></thead>
+        <tbody>
+          {{ range $talks.Reverse }}
+          {{ $m := partial "talk-media.html" . }}
+          <tr>
+            <td class="nowrap">{{ .Date.Format "2006-01-02" }}</td>
+            <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+            <td>{{ .Params.event }}</td>
+            <td class="num">{{ with $m.audience }}{{ if $m.audienceEst }}≈{{ end }}{{ lang.FormatNumber 0 . }}{{ else }}–{{ end }}</td>
+            <td class="num">{{ with $m.sdViews }}{{ lang.FormatNumber 0 . }}{{ else }}–{{ end }}</td>
+            <td class="num">{{ with $m.ytViews }}{{ lang.FormatNumber 0 . }}{{ else }}–{{ end }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    <p class="impact-footnote">Speaker Deck, YouTube and GitHub numbers last refreshed {{ with $stats.updated }}{{ (time .).Format "January 2, 2006" }}{{ end }}; they refresh on every deploy. Video views only count recordings of my talk alone, not full-event streams. A deck reused for several talks is counted once.</p>
+  </section>
+</div>
+{{ end }}

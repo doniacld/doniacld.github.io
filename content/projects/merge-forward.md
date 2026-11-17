@@ -23,7 +23,7 @@ I lead onsite KubeCon activities, especially for kiosk participants, under the u
 
 ## Media
 
-I did an interview for [TechStrong TV](https://www.youtube.com/watch?v=WmvvKN7fDhU) representing the initiative and discussing how we're working to make open source more inclusive.
+I did an interview for [Techstrong TV](/podcasts/techstrong-tv-kubecon-2025/) representing the initiative and discussing how we're working to make open source more inclusive.
 
 ## Join the Community
 

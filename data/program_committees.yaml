@@ -1,0 +1,17 @@
+# Program committees without a Credly badge. Ones with a badge come from data/badges.json automatically.
+# - event: "KCD Provence 2026"
+#   year: 2026
+#   role: "Program committee"        # optional, e.g. "Track chair"
+#   url: "https://..."               # optional
+items:
+  - event: "KCD Melbourne 2025"
+    year: 2025
+    image: "/images/badges/kcd-melbourne.png"
+  - event: "FOSDEM 2024, Go devroom"
+    year: 2024
+    image: "/images/badges/fosdem.png"
+    url: "https://archive.fosdem.org/2024/schedule/track/go/"
+  - event: "FOSDEM 2023, Go devroom"
+    year: 2023
+    image: "/images/badges/fosdem.png"
+    url: "https://archive.fosdem.org/2023/schedule/track/go/"

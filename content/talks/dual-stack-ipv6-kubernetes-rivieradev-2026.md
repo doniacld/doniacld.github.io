@@ -12,6 +12,7 @@ tags:
 slides_url: ""
 video_url: "https://www.youtube.com/watch?v=nsA0XVygyLk"
 event_url: "https://rivieradev.fr/talks"
+audience: 50
 featured: false
 ---
 

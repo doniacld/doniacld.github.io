@@ -11,6 +11,11 @@ video_url: "https://www.youtube.com/watch?v=CHdu0ui0zcw"
 episode_url: ""
 cover_image: ""
 role: "host"
+repos:
+  - "doniacld/ebpf-networking-lab"
+  - "doniacld/ebpf-go-lab"
+  - "doniacld/ebpf-k8s-monitoring-lab"
+category: "tech"
 featured: false
 source_post: ""
 draft: false

@@ -18,17 +18,20 @@
 {{- with .Site.Title }}
 <meta property="og:site_name" content="{{ . }}">
 {{- end }}
-{{- with .Params.images }}{{ with index . 0 }}
-<meta property="og:image" content="{{ . | absURL }}">
-{{- end }}{{ end }}
+{{- $ogImage := "" }}
+{{- with .Params.images }}{{ $ogImage = index . 0 | absURL }}{{ end }}
+{{- if and (not $ogImage) (eq .Section "blog") .IsPage }}{{ with partial "post-cover.html" . }}{{ $ogImage = . | absURL }}{{ end }}{{ end }}
+{{- with $ogImage }}
+<meta property="og:image" content="{{ . }}">
+{{- end }}
 
 {{/* Twitter Card */}}
-<meta name="twitter:card" content="{{ with .Params.images }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
 <meta name="twitter:title" content="{{ .Title | default .Site.Title }}">
 <meta name="twitter:description" content="{{ .Description | default .Summary | default .Site.Params.description | plainify }}">
-{{- with .Params.images }}{{ with index . 0 }}
-<meta name="twitter:image" content="{{ . | absURL }}">
-{{- end }}{{ end }}
+{{- with $ogImage }}
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}
 
 {{/* Canonical URL */}}
 <link rel="canonical" href="{{ .Permalink }}">

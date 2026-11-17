@@ -11,8 +11,11 @@ tags:
 video_url: "https://www.youtube.com/watch?v=D46NzhBoQC0"
 slides_url: "https://speakerdeck.com/doniacld/tinygo-getting-the-upper-hen-gophercon-2022"
 event_url: "https://github.com/gophercon/2022-talks/tree/main/DoniaChaiehloudj-TinyGo-UpperHen"
+repos:
+  - "doniacld/tiny-hen"
+audience: 800
 featured: true
-source_post: "/blog/2023-01-16-2022-time-to-harvest/"
+source_post: "/blog/2022-time-to-harvest/"
 ---
 
 Presented at GopherCon US 2022, the largest Go conference in the United States.

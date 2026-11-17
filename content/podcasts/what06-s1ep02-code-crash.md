@@ -13,7 +13,9 @@ tags:
 video_url: "https://www.youtube.com/watch?v=bUaN--Uiuto"
 episode_url: "https://open.spotify.com/episode/2FvtwhqGV0nPRJqz43Tc9e"
 cover_image: ""
-role: "host"
+role: "producer & host"
+category: "show"
+show: "what06"
 featured: false
 source_post: ""
 draft: false

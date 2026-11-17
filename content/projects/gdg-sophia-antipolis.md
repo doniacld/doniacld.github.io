@@ -2,21 +2,21 @@
 title: "Google Developer Group Sophia-Antipolis"
 date: 2022-03-01
 role: "Founder & Lead Organizer"
-summary: "Founded the GDG Sophia-Antipolis chapter in 2022. Since then, organized 30+ events including meetups and annual DevFest conferences."
+summary: "Founded the GDG Sophia-Antipolis chapter in 2022. It now has 499 members, and we've organized 30+ events including meetups and annual DevFest conferences."
 tags:
   - Community
   - GDG
   - Public-Speaking
 website_url: "https://gdg.community.dev/gdg-sophia-antipolis/"
 featured: true
-source_post: "/blog/2022-05-11-behind-the-scenes-gdg-sophia-antipolis/"
+source_post: "/blog/behind-the-scenes-of-the-gdg-sophia-antipolis/"
 ---
 
 I founded the Google Developer Group Sophia-Antipolis chapter in March 2022 to organize tech events and build a developer community in the south of France.
 
 ## Impact
 
-Since the creation of the chapter, we have organized **30+ events** including monthly meetups and annual conferences.
+The chapter now has **499 members**. Since its creation, we have organized **30+ events** including monthly meetups and annual conferences.
 
 ## DevFest Sophia-Antipolis
 
@@ -44,4 +44,4 @@ We are now a team of dedicated organizers running regular events. Our ambition i
 
 - **Events:** [GDG Sophia-Antipolis](https://gdg.community.dev/gdg-sophia-antipolis/)
 - **YouTube:** [Watch our talks](https://www.youtube.com/playlist?list=PLuZ_sYdawLiUTtZbFxaqfU-24iYWdDDhP)
-- **Read more:** [The story behind the GDG](/blog/2022-05-11-behind-the-scenes-gdg-sophia-antipolis/)
+- **Read more:** [The story behind the GDG](/blog/behind-the-scenes-of-the-gdg-sophia-antipolis/)

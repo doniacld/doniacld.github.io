@@ -13,6 +13,7 @@ slides_url: "https://speakerdeck.com/doniacld/a-la-decouverte-de-go"
 video_url: ""
 event_url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-decouverte-du-langage-go/"
 cover_image: "/images/talks/decouverte-go-2023.png"
+audience: 35
 featured: false
 ---
 

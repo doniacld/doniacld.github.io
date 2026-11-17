@@ -10,6 +10,9 @@ tags:
   - IoT
 video_url: "https://www.youtube.com/watch?v=M4xDNm8q6xg"
 slides_url: "https://speakerdeck.com/doniacld/tinygo-getting-the-upper-hen-gopherconuk-2022"
+repos:
+  - "doniacld/tiny-hen"
+audience: 80
 featured: true
 ---
 

@@ -1,0 +1,252 @@
+# Community roles and the events I organized or helped run. Edit freely: roles, people counts, notes.
+roles:
+  - name: "KCD Provence"
+    role: "Organizer"
+    since: 2026
+    image: "/images/community/kcd-provence-logo.png"
+    image_alt: "KCD Provence logo"
+    image_fit: "contain"
+    work:
+      - "Communication, design and branding"
+      - "Community manager on social media"
+      - "Goodies"
+    summary: "Kubernetes Community Days in Provence. The 2026 edition is on December 10, 2026, at the Centre des congrès in Aix-en-Provence, co-hosted with GDG Sophia-Antipolis."
+    url: "https://community.cncf.io/events/details/cncf-kcd-provence-presents-kcd-provence-2026/"
+  - name: "WHAT06 – Women Hackers Action Tank"
+    role: "Member since 2021"
+    since: 2021
+    summary: "Promoting women in tech on the French Riviera."
+    url: "https://what06.fr/"
+    project: "/projects/what06/"
+    image: "/images/community/what06-trophees.jpg"
+    image_alt: "WHAT06 members on stage at the Trophées Women In Tech Sud"
+    work:
+      - "Tech4Elles mentoring app: part of the tech team, supervising the development"
+      - "WHAT06 podcast: producer and host (sourcing, scripts, hosting, editing)"
+      - "Communication team for events, and helping on the day"
+      - "MC of Hackathon Inclusion 2023 and co-MC of the Trophées Women In Tech Sud 2024"
+  - name: "CNCF – Merge-Forward"
+    role: "KubeCon activities lead"
+    since: 2025
+    summary: "A CNCF initiative and home to seven diversity groups, building supportive networks and safe spaces for people from diverse backgrounds and their allies."
+    url: "https://community.cncf.io/merge-forward/"
+    project: "/projects/merge-forward/"
+    image: "/images/community/merge-forward-kiosk.jpg"
+    image_alt: "Milad and Victor at the Merge-Forward kiosk at KubeCon NA 2025"
+    work:
+      - "Leading onsite KubeCon activities, especially for the kiosk"
+      - "Represented the initiative in a Techstrong TV interview at KubeCon NA 2025"
+  - name: "eBPF Community & Summit"
+    role: "Organizer & co-host"
+    since: 2025
+    summary: "Giving back to the eBPF community: the eBPF Summit 2025 Hackathon Edition, the eCHO live stream, hands-on labs and the French translation of ebpf.io."
+    url: "https://ebpf.io/"
+    project: "/projects/ebpf-summit-hackathon-2025/"
+    image: "/images/community/ebpf-summit-2025.jpg"
+    image_alt: "eBPF Summit 2025: Hackathon Edition"
+    work:
+      - "Organized the eBPF Summit 2025: Hackathon Edition (format, rules, judging, winners) and tested and reviewed every submission"
+      - "Built the event pages on ebpf.io and wrote the recap"
+      - "Co-host of eCHO, the eBPF & Cilium Office Hours live stream"
+      - "Built three free eBPF labs on Isovalent Labs"
+      - "Translated ebpf.io into French"
+  - name: "Go Community"
+    role: "Speaker, author & TinyGo organizer"
+    since: 2022
+    summary: "Speaking at GopherCons since 2022, co-author of Learn Go with Pocket-Sized Projects, and organizer in the TinyGo open source community."
+    url: "https://go.dev/"
+    project: "/projects/tinygo/"
+    image: "/images/community/tinygo-team.jpg"
+    image_alt: "The TinyGo team at GopherCon Europe 2022"
+    work:
+      - "Organizer status in the TinyGo community, after building Tiny Hen"
+      - "Program committee of the FOSDEM Go devroom in 2023 and 2024"
+      - "Talks at GopherCon Europe, UK and US, and GopherCon 2024 and 2026"
+      - "Co-author of Learn Go with Pocket-Sized Projects (Manning)"
+  - name: "GDG Sophia-Antipolis"
+    role: "Founder & lead organizer"
+    since: 2022
+    summary: "Founded the Google Developer Group chapter in March 2022, now 499 members: monthly meetups, workshops, International Women's Day events and the yearly DevFest."
+    members: 499
+    url: "https://gdg.community.dev/gdg-sophia-antipolis/"
+    project: "/projects/gdg-sophia-antipolis/"
+    image: "/images/community/gdg-devfest-2022.jpg"
+    image_alt: "Polaroids and stickers from DevFest 2022"
+events:
+  - date: 2026-12-10
+    title: "KCD Provence 2026"
+    community: "KCD Provence"
+    role: "Organizer"
+    url: "https://community.cncf.io/events/details/cncf-kcd-provence-presents-kcd-provence-2026/"
+  - date: 2026-06-06
+    title: "Girls Tech Day, 3rd edition"
+    community: "WHAT06"
+    role: "Communication and day-of volunteer"
+    url: "https://what06.fr/girls-tech-day/"
+  - date: 2025-11-12
+    title: "Merge-Forward kiosk, KubeCon + CloudNativeCon NA 2025"
+    community: "CNCF – Merge-Forward"
+    role: "Kiosk activities lead"
+    url: "https://community.cncf.io/merge-forward/"
+  - date: 2025-11-12
+    title: "Women in Cloud Native Gathering, KubeCon NA 2025"
+    community: "Women in Cloud Native"
+    role: "Co-facilitator"
+    url: "/blog/kubecon-na-2025-didnt-go-as-planned/"
+  - date: 2025-10-13
+    title: "eBPF Summit 2025: Hackathon Edition"
+    community: "eBPF Community & Summit"
+    role: "Organizer"
+    url: "https://ebpf.io/summit-2025/"
+  - date: 2024-05-22
+    title: "Trophées Women In Tech Sud 2024"
+    community: "WHAT06"
+    role: "Co-MC"
+    url: "https://what06.fr/trophees-women-in-tech-sud-2024/"
+  - date: 2023-01-20
+    title: "Hackathon Inclusion 2023"
+    community: "WHAT06"
+    role: "MC"
+    people: 100
+    note: "WHAT06 reports 90 to 120 participants per hackathon"
+    url: "https://what06.fr/hackathon-inclusion-2023/"
+  - date: 2022-04-14
+    title: "Trophées Women In Tech Sud 2022"
+    community: "WHAT06"
+    role: "Communication and day-of volunteer"
+    url: "https://what06.fr/women-in-tech-sud/"
+  - date: 2026-04-09
+    title: "Développe avec Claude Code"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 48
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-developpe-avec-claude-code/"
+  - date: 2026-01-27
+    title: "DevFest 2025 // Data & IA"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 189
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-devfest-2025-data-amp-ia/"
+  - date: 2025-11-06
+    title: "Workshop Cursor"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-workshop-cursor/"
+  - date: 2025-04-24
+    title: "International Women's Day: Redefine possible"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 42
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-international-womens-day-redefine-possible/"
+  - date: 2025-03-25
+    title: "Prenez le contrôle de vos données : La gouvernance des données dans l'IA"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 45
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-prenez-le-controle-de-vos-donnees-la-gouvernance-des-donnees-dans-lia/"
+  - date: 2024-11-28
+    title: "DevFest 2024 // AI"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 208
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-devfest-2024-ai/"
+  - date: 2024-04-25
+    title: "Architectures Distribuées et Pipelines de Données avec Go et RabbitMQ"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 16
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-architectures-distribuees-et-pipelines-de-donnees-avec-go-et-rabbitmq/"
+  - date: 2024-03-28
+    title: "International Women's Day 2024: Impact the Future"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 36
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-international-womens-day-2024-impact-the-future/"
+  - date: 2024-01-25
+    title: "An Introduction to Genetic Algorithms: From Theory to Practice"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 16
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-an-introduction-to-genetic-algorithms-from-theory-to-practice/"
+  - date: 2023-11-07
+    title: "DevFest 2023"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 82
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-devfest-2023/"
+  - date: 2023-10-19
+    title: "Protéger les Secrets à l'Ère de l'IA : Plongée dans l'AAR de la Confidentialité des Données"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 17
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-proteger-les-secrets-a-lere-de-lia-plongee-dans-laar-de-la-confidentialite-des-donnees/"
+  - date: 2023-09-28
+    title: "Dans les abysses de git (ou comment faire un commit sans la commande git commit)"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 21
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-dans-les-abysses-de-git-ou-comment-faire-un-commit-sans-la-commande-git-commit/"
+  - date: 2023-06-08
+    title: "Se reconvertir dans la tech: Tips and Tricks!"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-se-reconvertir-dans-la-tech-tips-and-tricks/"
+  - date: 2023-04-08
+    title: "WTM - International Women's Day #DareToBe"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 9
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-wtm-international-womens-day-daretobe/"
+  - date: 2023-02-16
+    title: "Découverte du langage Go"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-decouverte-du-langage-go/"
+  - date: 2022-12-15
+    title: "Introduction à l'accessibilité numérique"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 8
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-introduction-a-laccessibilite-numerique/"
+  - date: 2022-10-17
+    title: "DevFest 2022"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 53
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-devfest-2022/"
+  - date: 2022-09-28
+    title: "Using Google Anthos and Knative for your serverless functions"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 16
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-using-google-anthos-and-knative-for-your-serverless-functions/"
+  - date: 2022-06-23
+    title: "Démocratiser le rendu 3D avec 3dverse"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 10
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-democratiser-le-rendu-3d-avec-3dverse/"
+  - date: 2022-05-31
+    title: "Google I/O Extended - Talk & Beer"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 18
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-google-io-extended-talk-beer/"
+  - date: 2022-05-19
+    title: "Tests d'intrusion & Failles de sécurité"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 16
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-tests-dintrusion-failles-de-securite/"
+  - date: 2022-04-21
+    title: "Essential web app security"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 15
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-essential-web-app-security/"
+  - date: 2022-03-24
+    title: "Introduction à Flutter"
+    community: "GDG Sophia-Antipolis"
+    role: "Organizer"
+    people: 19
+    url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-introduction-a-flutter/"

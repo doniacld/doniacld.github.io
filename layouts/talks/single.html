@@ -1,58 +1,59 @@
 {{ define "main" }}
-<div class="container">
+{{ $m := partial "talk-media.html" . }}
+<div class="container container--talk">
   <article class="article">
     <header class="article__header">
       <h1 class="article__title">{{ .Title }}</h1>
       <div class="article__meta">
+        {{ if ne $m.format "talk" }}<span class="show__role">{{ $m.format | title }}</span>{{ end }}
         {{ with .Params.event }}<span>{{ . }}</span>{{ end }}
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
         {{ with .Params.location }}<span>{{ . }}</span>{{ end }}
       </div>
       {{ with .Params.tags }}
       <div class="tags" style="justify-content: center; margin-top: var(--space-4);">
-        {{ range . }}
-        <a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>
-        {{ end }}
+        {{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>{{ end }}
       </div>
       {{ end }}
     </header>
-    
-    {{/* Video embed */}}
-    {{ with .Params.video_url }}
-    {{ if findRE "youtube" . }}
-    {{ $videoId := replaceRE ".*(?:youtu.be/|v=|embed/)([^&?#]+).*" "$1" . }}
+
+    {{ if $m.ytId }}
     <div class="video-wrapper">
-      <iframe 
-        src="https://www.youtube.com/embed/{{ $videoId }}" 
-        title="{{ $.Title }}" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-      </iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ $m.ytId }}{{ with $m.ytStart }}?start={{ . }}{{ end }}" title="{{ .Title }} (video)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     </div>
+    {{ else if and .Params.video_url (findRE `\.(mp4|webm)$` .Params.video_url) }}
+    <div class="video-wrapper"><video controls preload="metadata" src="{{ .Params.video_url }}"{{ with .Params.cover_image }} poster="{{ . }}"{{ end }}></video></div>
     {{ end }}
+
+    {{ with $m.sdId }}
+    <div class="slides-embed">
+      <iframe src="https://speakerdeck.com/player/{{ . }}" title="{{ $.Title }} (slides)" allowfullscreen loading="lazy"></iframe>
+    </div>
+    {{ else }}{{ if and (not $m.hasVideo) .Params.cover_image }}
+    <img class="talk-cover" src="{{ .Params.cover_image }}" alt="{{ .Title }}">
+    {{ end }}{{ end }}
+
+    {{ if or $m.audience $m.sdViews $m.ytViews }}
+    <dl class="talk-stats">
+      {{ with $m.audience }}<div><dt>{{ if $m.audienceEst }}Audience (estimate){{ else }}Audience{{ end }}</dt><dd>{{ if $m.audienceEst }}≈{{ end }}{{ lang.FormatNumber 0 . }}</dd></div>{{ end }}
+      {{ with $m.sdViews }}<div><dt>Slide views</dt><dd>{{ lang.FormatNumber 0 . }}</dd></div>{{ end }}
+      {{ with $m.ytViews }}<div><dt>Video views</dt><dd>{{ lang.FormatNumber 0 . }}</dd></div>{{ end }}
+    </dl>
     {{ end }}
-    
-    {{/* Links */}}
+
     {{ if or .Params.slides_url .Params.video_url .Params.event_url .Params.source_post }}
-    <div style="display: flex; gap: var(--space-4); justify-content: center; margin: var(--space-8) 0; flex-wrap: wrap;">
-      {{ with .Params.video_url }}
-      <a href="{{ . }}" class="btn btn--secondary" target="_blank" rel="noopener">Watch Video</a>
-      {{ end }}
-      {{ with .Params.slides_url }}
-      <a href="{{ . }}" class="btn btn--secondary" target="_blank" rel="noopener">View Slides</a>
-      {{ end }}
-      {{ with .Params.event_url }}
-      <a href="{{ . }}" class="btn btn--secondary" target="_blank" rel="noopener">Event Page</a>
-      {{ end }}
-      {{ with .Params.source_post }}
-      <a href="{{ . }}" class="btn btn--secondary">Read Related Post</a>
-      {{ end }}
+    <div class="talk-links">
+      {{ with .Params.video_url }}<a href="{{ . }}" class="btn btn--secondary" target="_blank" rel="noopener">Watch Video</a>{{ end }}
+      {{ with .Params.slides_url }}<a href="{{ . }}" class="btn btn--secondary" target="_blank" rel="noopener">View Slides</a>{{ end }}
+      {{ with .Params.event_url }}<a href="{{ . }}" class="btn btn--secondary" target="_blank" rel="noopener">Event Page</a>{{ end }}
+      {{ with .Params.source_post }}<a href="{{ . }}" class="btn btn--secondary">Read Related Post</a>{{ end }}
     </div>
     {{ end }}
-    
-    <div class="article__content">
-      {{ .Content }}
-    </div>
+
+    <div class="article__content">{{ .Content }}</div>
+
+    {{ partial "repos.html" . }}
   </article>
 </div>
 {{ end }}

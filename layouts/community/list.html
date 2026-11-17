@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{ $c := site.Data.community }}
+{{ $events := sort $c.events "date" "desc" }}
+{{ $past := slice }}{{ $upcoming := slice }}
+{{ range $events }}{{ if (time .date).After now }}{{ $upcoming = $upcoming | append . }}{{ else }}{{ $past = $past | append . }}{{ end }}{{ end }}
+{{ $people := 0 }}{{ range $past }}{{ $people = add $people (.people | default 0) }}{{ end }}
+{{ $pc := len (where (site.Data.badges | default slice) "category" "program-committee") }}{{ $pc = add $pc (len (site.Data.program_committees.items | default slice)) }}
+<div class="container container--xwide">
+  <header class="page-header page-header--left">
+    <h1 class="page-header__title">Community</h1>
+    <p class="talks-summary">The volunteer side: communities I build in the south of France and beyond, and the events I organize or help run. {{ len $past }} events so far{{ with $upcoming }}, {{ len . }} coming up{{ end }}.</p>
+  </header>
+
+  <section class="kpi-row" aria-label="Community numbers">
+    <div class="kpi"><div class="kpi__label">Events organized or co-run</div><div class="kpi__value">{{ len $past }}</div></div>
+    <div class="kpi"><div class="kpi__label">People at those events</div><div class="kpi__value">{{ lang.FormatNumber 0 $people }}</div><div class="kpi__note">registrations, where published</div></div>
+    {{ $members := 0 }}{{ range $c.roles }}{{ $members = add $members (.members | default 0) }}{{ end }}
+    <div class="kpi"><div class="kpi__label">Communities</div><div class="kpi__value">{{ len $c.roles }}</div>{{ with $members }}<div class="kpi__note">{{ lang.FormatNumber 0 . }} GDG Sophia-Antipolis members</div>{{ end }}</div>
+    <div class="kpi"><div class="kpi__label">Program committees</div><div class="kpi__value">{{ $pc }}</div><div class="kpi__note"><a href="/badges/">see badges</a></div></div>
+  </section>
+
+  <section class="pod-section">
+    <h2 class="pod-section__title">Roles</h2>
+    <div class="community-roles">
+      {{ range $c.roles }}
+      {{ $r := . }}
+      <article class="community-role">
+        <div class="community-role__media{{ if eq .image_fit "contain" }} community-role__media--contain{{ end }}">
+          {{ with .image }}<img src="{{ . }}" alt="{{ $r.image_alt | default $r.name }}" loading="lazy" decoding="async">{{ else }}<div class="talk-card__placeholder"><span>{{ .name }}</span></div>{{ end }}
+        </div>
+        <div class="community-role__body">
+        <div class="community-role__head">
+          <h3 class="community-role__name">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</h3>
+          <span class="show__role">{{ .role }}</span>
+        </div>
+        <p class="community-role__summary">{{ .summary }}</p>
+        {{ with .work }}<ul class="kit-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ with .project }}<a class="community-role__more" href="{{ . }}">More about it →</a>{{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+
+  {{ with $upcoming }}
+  <section class="pod-section">
+    <h2 class="pod-section__title">Coming up</h2>
+    <ul class="community-upcoming">{{ range . }}<li><time>{{ (time .date).Format "January 2, 2006" }}</time> <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a> <span class="show__role">{{ .role }}</span></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+
+  <section class="pod-section">
+    <h2 class="pod-section__title">Events</h2>
+    <div class="table-scroll">
+      <table class="impact-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Community</th><th scope="col">Role</th><th scope="col" class="num">People</th></tr></thead>
+        <tbody>
+          {{ range $past }}
+          <tr>
+            <td class="nowrap">{{ (time .date).Format "2006-01-02" }}</td>
+            <td>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .title }}{{ if .url }}</a>{{ end }}{{ with .note }}<div class="impact-footnote" style="margin:0">{{ . }}</div>{{ end }}</td>
+            <td>{{ .community }}</td>
+            <td>{{ .role }}</td>
+            <td class="num">{{ with .people }}{{ lang.FormatNumber 0 . }}{{ else }}–{{ end }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    <p class="impact-footnote">GDG Sophia-Antipolis numbers are registrations on the GDG platform; events with external registration show no number.</p>
+  </section>
+</div>
+{{ end }}

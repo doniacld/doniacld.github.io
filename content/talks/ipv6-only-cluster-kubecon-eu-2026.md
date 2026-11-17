@@ -12,6 +12,10 @@ tags:
 slides_url: "https://speakerdeck.com/doniacld/kubecon-eu-2026-isovalent-booth-session-when-ipv6-only-cluster-meets-the-real-internet"
 video_url: ""
 event_url: ""
+repos:
+  - "doniacld/kc26-cilium-1-19-ipv6-networking"
+audience: 30
+audience_estimate: true
 featured: false
 ---
 

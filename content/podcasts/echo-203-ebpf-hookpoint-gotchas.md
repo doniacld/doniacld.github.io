@@ -11,6 +11,7 @@ video_url: "https://www.youtube.com/watch?v=BM2kW7gmGn4"
 episode_url: ""
 cover_image: ""
 role: "host"
+category: "tech"
 featured: false
 source_post: ""
 draft: false

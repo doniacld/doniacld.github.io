@@ -16,6 +16,17 @@
       {{ end }}
     </header>
     
+    {{ $m := partial "talk-media.html" . }}
+    {{ with $m.ytId }}
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}{{ with $m.ytStart }}?start={{ . }}{{ end }}" title="{{ $.Title }} (video)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    {{ end }}
+    {{ with .Params.episode_url }}{{ with findRESubmatch `open\.spotify\.com/episode/([A-Za-z0-9]+)` . 1 }}
+    <iframe class="spotify-embed" src="https://open.spotify.com/embed/episode/{{ index (index . 0) 1 }}" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player"></iframe>
+    {{ end }}{{ end }}
+
     {{/* Links */}}
     {{ if or .Params.episode_url .Params.source_post }}
     <div style="display: flex; gap: var(--space-4); justify-content: center; margin: var(--space-8) 0; flex-wrap: wrap;">
@@ -31,6 +42,8 @@
     <div class="article__content">
       {{ .Content }}
     </div>
+
+    {{ partial "repos.html" . }}
   </article>
 </div>
 {{ end }}

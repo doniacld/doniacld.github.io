@@ -10,8 +10,11 @@ tags:
   - IoT
 video_url: "https://www.youtube.com/watch?v=BNdsDnrjx8Q"
 slides_url: "https://speakerdeck.com/doniacld/tinygo-getting-the-upper-hen-gophercon-2022"
+repos:
+  - "doniacld/tiny-hen"
+audience: 300
 featured: true
-source_post: "/blog/2022-08-05-my-gophercon-europe-2022-highlights/"
+source_post: "/blog/my-gophercon-europe-2022-highlights/"
 ---
 
 My first major conference talk, presented at GopherCon Europe 2022 in Berlin. This was an amazing and transformative experience that marked the beginning of my public speaking journey.
@@ -29,7 +32,7 @@ You'll learn:
 
 I was introduced by Ron Evans and Daniel Esteban, the TinyGo community's big names. Mat Ryer was co-hosting the event. Despite being very nervous, I managed to deliver the talk and even made some jokes that made people laugh!
 
-Read the full story in my [GopherCon Europe 2022 Highlights](/blog/2022-08-05-my-gophercon-europe-2022-highlights/) blog post.
+Read the full story in my [GopherCon Europe 2022 Highlights](/blog/my-gophercon-europe-2022-highlights/) blog post.
 
 ## Resources
 

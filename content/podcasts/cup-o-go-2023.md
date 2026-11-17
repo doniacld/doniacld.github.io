@@ -10,6 +10,7 @@ tags:
 video_url: "https://www.youtube.com/watch?v=D2ljKbJvnG0"
 episode_url: ""
 role: "guest"
+category: "guest"
 featured: true
 ---
 

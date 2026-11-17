@@ -14,6 +14,9 @@ slides_url: "https://speakerdeck.com/doniacld/securing-networks-with-ebpf-magic"
 video_url: ""
 event_url: "https://gdg.community.dev/events/details/google-gdg-sophia-antipolis-presents-international-womens-day-2024-impact-the-future/"
 cover_image: "/images/talks/iwd-2024.png"
+repos:
+  - "doniacld/cilium-gophers-demo"
+audience: 40
 featured: false
 ---
 

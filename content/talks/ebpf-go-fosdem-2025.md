@@ -13,6 +13,9 @@ slides_url: "https://speakerdeck.com/doniacld/an-intro-to-ebpf-with-go-the-found
 video_url: "https://mirror.as35701.net/video.fosdem.org/2025/ud2120/fosdem-2025-5124-an-intro-to-ebpf-with-go-the-foundation-of-modern-kubernetes-networking.mp4"
 event_url: "https://archive.fosdem.org/2025/schedule/event/fosdem-2025-5124-an-intro-to-ebpf-with-go-the-foundation-of-modern-kubernetes-networking/"
 cover_image: "/images/talks/fosdem-2025-ebpf-go.png"
+repos:
+  - "doniacld/ebpf-4-gophers"
+audience: 300
 featured: true
 ---
 

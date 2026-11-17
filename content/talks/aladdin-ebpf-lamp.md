@@ -11,6 +11,7 @@ tags:
 slides_url: "https://speakerdeck.com/doniacld/aladdin-and-the-ebpf-lamp-travel-in-the-kernel"
 video_url: "https://www.youtube.com/watch?v=XM-7bvUWYCc"
 event_url: "https://devfest2025.gdgnantes.com/sessions/an_intro_to_ebpf_with_go__the_foundation_of_modern_kubernetes_networking"
+audience: 100
 featured: true
 ---
 

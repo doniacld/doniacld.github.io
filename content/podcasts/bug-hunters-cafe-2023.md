@@ -11,6 +11,7 @@ video_url: ""
 episode_url: "https://open.spotify.com/episode/1YNnYikGztEOPC839AjuNu"
 cover_image: "/images/podcasts/bug-hunters-cafe.png"
 role: "guest"
+category: "guest"
 featured: true
 ---
 

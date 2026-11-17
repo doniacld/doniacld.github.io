@@ -1,14 +1,64 @@
 {{ define "main" }}
-<div class="container container--wide">
-  <header class="page-header">
+{{ $talks := .Pages.ByDate.Reverse }}
+{{ $withVideo := 0 }}{{ $withSlides := 0 }}{{ $years := slice }}
+{{ range $talks }}
+  {{ if .Params.video_url }}{{ $withVideo = add $withVideo 1 }}{{ end }}
+  {{ if .Params.slides_url }}{{ $withSlides = add $withSlides 1 }}{{ end }}
+  {{ $years = $years | append (.Date.Format "2006") }}
+{{ end }}
+<div class="container container--xwide">
+  <header class="page-header page-header--left">
     <h1 class="page-header__title">Talks</h1>
+    <p class="talks-summary">Conference and meetup talks, workshops and panels. {{ len $talks }} given, {{ $withVideo }} with a recording, {{ $withSlides }} with slides. <a href="/impact/">See the impact →</a> · Inviting me to speak? Here's my <a href="/speaker-kit/">speaker kit</a>.</p>
     {{ with .Content }}<div class="page-header__content">{{ . }}</div>{{ end }}
   </header>
-  
-  <div class="card-grid">
-    {{ range .Pages.ByDate.Reverse }}
-    {{ partial "card-talk.html" . }}
-    {{ end }}
+
+  <div class="talk-filters" data-filters>
+    <div class="talk-filters__group" role="group" aria-label="Filter by year">
+      <button type="button" class="filter-chip" data-year="all" aria-pressed="true">All years</button>
+      {{ range $years | uniq }}<button type="button" class="filter-chip" data-year="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+    </div>
+    <div class="talk-filters__group" role="group" aria-label="Filter by content">
+      <button type="button" class="filter-chip" data-has="video" aria-pressed="false">Has recording</button>
+      <button type="button" class="filter-chip" data-has="slides" aria-pressed="false">Has slides</button>
+      <button type="button" class="filter-chip" data-has="workshop" aria-pressed="false">Workshops</button>
+    </div>
+  </div>
+  <p class="talk-filters__count" data-count aria-live="polite"></p>
+
+  <div class="talk-grid" data-talk-grid>
+    {{ range $talks }}{{ partial "card-talk.html" . }}{{ end }}
   </div>
 </div>
+<script>
+(() => {
+  const root = document.querySelector('[data-filters]');
+  if (!root) return;
+  const cards = [...document.querySelectorAll('[data-talk-grid] [data-talk]')];
+  const count = document.querySelector('[data-count]');
+  const state = { year: 'all', video: false, slides: false, workshop: false };
+  const apply = () => {
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (state.year === 'all' || c.dataset.year === state.year)
+        && (!state.video || c.dataset.video === 'true')
+        && (!state.slides || c.dataset.slides === 'true')
+        && (!state.workshop || c.dataset.format === 'workshop');
+      c.hidden = !ok; if (ok) shown++;
+    }
+    count.textContent = shown === cards.length ? '' : `Showing ${shown} of ${cards.length} talks`;
+  };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.year) {
+      state.year = b.dataset.year;
+      root.querySelectorAll('[data-year]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    } else if (b.dataset.has) {
+      state[b.dataset.has] = !state[b.dataset.has];
+      b.setAttribute('aria-pressed', state[b.dataset.has]);
+    }
+    apply();
+  });
+})();
+</script>
 {{ end }}

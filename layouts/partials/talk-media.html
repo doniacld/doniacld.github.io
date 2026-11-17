@@ -1,0 +1,40 @@
+{{/* Returns a dict describing a talk's media and stats, looked up in data/stats.json. */}}
+{{ $p := .Params }}
+{{ $stats := site.Data.stats | default dict }}
+{{ $ytId := "" }}{{ $ytStart := "" }}{{ $ytViews := 0 }}
+{{ with $p.video_url }}
+  {{ with findRESubmatch `(?:youtu\.be/|[?&]v=|embed/)([A-Za-z0-9_-]{11})` . 1 }}{{ $ytId = index (index . 0) 1 }}{{ end }}
+  {{ with findRESubmatch `[?&](?:t|start)=(\d+)` . 1 }}{{ $ytStart = index (index . 0) 1 }}{{ end }}
+{{ end }}
+{{ if and $ytId (not $p.shared_recording) }}
+  {{ with index ($stats.youtube | default dict) $ytId }}{{ $ytViews = .views | default 0 }}{{ end }}
+{{ end }}
+{{ $sdSlug := "" }}{{ $sdId := "" }}{{ $sdViews := 0 }}
+{{ with $p.slides_url }}
+  {{ with findRESubmatch `^https?://speakerdeck\.com/doniacld/([^/?#]+)` . 1 }}{{ $sdSlug = index (index . 0) 1 }}{{ end }}
+{{ end }}
+{{ with $sdSlug }}
+  {{ with index ($stats.speakerdeck | default dict) . }}{{ $sdId = .id }}{{ $sdViews = .views | default 0 }}{{ end }}
+{{ end }}
+{{ $thumb := "" }}
+{{/* Cover image, then the talk's own recording, then the first slide, then a shared stream. */}}
+{{ if $p.cover_image }}{{ $thumb = $p.cover_image }}
+{{ else if and $ytId (not $p.shared_recording) }}{{ $thumb = printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $ytId }}
+{{ else if $sdId }}{{ $thumb = printf "https://files.speakerdeck.com/presentations/%s/preview_slide_0.jpg" $sdId }}
+{{ else if $ytId }}{{ $thumb = printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $ytId }}
+{{ end }}
+{{ $eventKey := replaceRE `\s*\(.*\)\s*$` "" ($p.event | default "") }}
+{{ $country := "" }}
+{{ with $p.location }}{{ $country = strings.TrimSpace (index (last 1 (split . ",")) 0) }}{{ end }}
+{{ $online := in (slice "Remote" "Online" "") $country }}
+{{ return dict
+  "ytId" $ytId "ytStart" $ytStart "ytViews" $ytViews
+  "hasVideo" (ne ($p.video_url | default "") "")
+  "sdSlug" $sdSlug "sdId" $sdId "sdViews" $sdViews
+  "hasSlides" (ne ($p.slides_url | default "") "")
+  "thumb" $thumb "eventKey" $eventKey "country" $country "online" $online
+  "audience" (int ($p.audience | default 0))
+  "audienceEst" ($p.audience_estimate | default false)
+  "format" ($p.format | default "talk")
+  "repos" ($p.repos | default slice)
+}}

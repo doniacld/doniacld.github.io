@@ -10,8 +10,11 @@ tags:
   - security
   - AI
 slides_url: "https://speakerdeck.com/doniacld/github-universe-2026-whos-watching-the-agents-what-ai-code-does-in-production-tetragon"
-video_url: ""
+video_url: "https://www.youtube.com/watch?v=q1V-2LDCQC4"
 event_url: "https://reg.githubuniverse.com/flow/github/universe26/attendee-portal/page/sessioncatalog/session/1777489666868001IyxA"
+repos:
+  - "doniacld/gh26-tetragon"
+audience: 120
 featured: true
 ---
 
@@ -28,5 +31,6 @@ You'll leave with practical ways to close the security gaps AI introduces: watch
 ## Resources
 
 - [Slides](https://speakerdeck.com/doniacld/github-universe-2026-whos-watching-the-agents-what-ai-code-does-in-production-tetragon)
+- [Video recording](https://www.youtube.com/watch?v=q1V-2LDCQC4)
 - [Session page](https://reg.githubuniverse.com/flow/github/universe26/attendee-portal/page/sessioncatalog/session/1777489666868001IyxA)
 - [Tetragon](https://tetragon.io/)

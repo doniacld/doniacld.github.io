@@ -10,8 +10,12 @@ tags:
   - IoT
 video_url: "https://www.youtube.com/watch?v=tenmAxuz0tA&t=2585s"
 slides_url: "https://speakerdeck.com/doniacld/tinygo-getting-the-upper-hen-gowest-conf-2022"
+repos:
+  - "doniacld/tiny-hen"
+shared_recording: true
+audience: 200
 featured: false
-source_post: "/blog/2023-01-16-2022-time-to-harvest/"
+source_post: "/blog/2022-time-to-harvest/"
 ---
 
 A practical introduction to TinyGo through building a monitoring system for my hen house. This talk demonstrates how to use TinyGo to read temperature and humidity sensors and display values on Grafana dashboards.

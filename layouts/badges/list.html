@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{ $badges := site.Data.badges | default slice }}
+{{ $sections := slice
+  (dict "key" "program-committee" "title" "Program committee" "intro" "Reviewing CFPs and building the schedule.")
+  (dict "key" "speaker" "title" "Speaker" "intro" "")
+  (dict "key" "community" "title" "Community" "intro" "")
+  (dict "key" "learning" "title" "Learning and certifications" "intro" "")
+}}
+{{ $manualPC := (site.Data.program_committees.items | default slice) }}
+<div class="container container--xwide">
+  <header class="page-header page-header--left">
+    <h1 class="page-header__title">Badges</h1>
+    <p class="talks-summary">Verified credentials from <a href="https://www.credly.com/">Credly</a>, plus the program committees I've served on. {{ len $badges }} badges.</p>
+  </header>
+
+  {{ range $sections }}
+  {{ $key := .key }}
+  {{ $items := where $badges "category" $key }}
+  {{ if or $items (and (eq $key "program-committee") $manualPC) }}
+  <section class="badge-section">
+    <h2 class="badge-section__title">{{ .title }}</h2>
+    {{ with .intro }}<p class="badge-section__intro">{{ . }}</p>{{ end }}
+    <div class="badge-grid">
+      {{ range $items }}
+      <a class="badge-tile" href="{{ .url }}" target="_blank" rel="noopener">
+        <img src="{{ .image }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+        <div class="badge-tile__name">{{ .name }}</div>
+        <div class="badge-tile__issuer">{{ .issuer }}</div>
+        <div class="badge-tile__date">issued {{ (time .issued).Format "Jan 2006" }}</div>
+      </a>
+      {{ end }}
+      {{ if eq $key "program-committee" }}{{ range $manualPC }}
+      {{ $visual := `<div class="badge-tile__icon" aria-hidden="true">PC</div>` }}
+      {{ with .image }}{{ $visual = printf `<img class="badge-tile__logo" src="%s" alt="" width="120" height="120" loading="lazy">` . }}{{ end }}
+      {{ $inner := printf `%s<div class="badge-tile__name">%s</div><div class="badge-tile__issuer">%s</div><div class="badge-tile__date">%v</div>` $visual (.event | htmlEscape) (.role | default "Program committee" | htmlEscape) .year }}
+      {{ with .url }}<a class="badge-tile badge-tile--plain" href="{{ . }}" target="_blank" rel="noopener">{{ $inner | safeHTML }}</a>
+      {{ else }}<div class="badge-tile badge-tile--plain">{{ $inner | safeHTML }}</div>{{ end }}
+      {{ end }}{{ end }}
+    </div>
+  </section>
+  {{ end }}
+  {{ end }}
+</div>
+{{ end }}

@@ -12,6 +12,9 @@ tags:
 slides_url: "https://speakerdeck.com/doniacld/build-a-glamorous-habit-tracker-using-charm-cli"
 video_url: "https://www.youtube.com/watch?v=gIMgEY-zWX0"
 event_url: "https://github.com/gophercon/2024-talks/tree/main/DoniaChaiehloudj-BuildAGlamourousHabitTrackerWithCharmCLI"
+repos:
+  - "doniacld/charmify"
+audience: 600
 featured: true
 ---
 

@@ -11,6 +11,8 @@ tags:
 video_url: "https://www.youtube.com/watch?v=cee69j0wcSk"
 episode_url: ""
 role: "guest"
+category: "guest"
+source_post: "/blog/kubecon-na-2025-didnt-go-as-planned/"
 featured: true
 ---
 

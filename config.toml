@@ -21,13 +21,13 @@ enableEmoji = true
 
 # Main navigation
 [[menu.main]]
-name = "Blog"
-url = "/blog/"
+name = "Talks"
+url = "/talks/"
 weight = 1
 
 [[menu.main]]
-name = "Talks"
-url = "/talks/"
+name = "Writings"
+url = "/writing/"
 weight = 2
 
 [[menu.main]]
@@ -36,19 +36,34 @@ url = "/podcasts/"
 weight = 3
 
 [[menu.main]]
-name = "Projects"
-url = "/projects/"
+name = "Book"
+url = "/book/"
 weight = 4
 
 [[menu.main]]
-name = "Book"
-url = "/book/"
+name = "Communities"
+url = "/community/"
 weight = 5
+
+[[menu.main]]
+name = "Badges"
+url = "/badges/"
+weight = 6
+
+[[menu.main]]
+name = "Impact"
+url = "/impact/"
+weight = 7
+
+[[menu.main]]
+name = "Speaker Kit"
+url = "/speaker-kit/"
+weight = 8
 
 [[menu.main]]
 name = "About"
 url = "/about/"
-weight = 6
+weight = 9
 
 # Markup settings
 [markup]
@@ -69,11 +84,11 @@ weight = 6
 
 # Site parameters
 [params]
-  description = "Software Developer | Go Enthusiast | Speaker | Community Builder"
+  description = "Software Engineer at Isovalent (Cisco) | Go, eBPF, Cilium | Speaker | Community Builder"
   author = "Donia Chaiehloudj"
   
   # Homepage hero
-  tagline = "Software Developer crafting Go applications and building tech communities"
+  tagline = "Software Engineer working on Go, eBPF and Cilium, and building tech communities"
   focusAreas = ["Go & TinyGo", "Cloud Native", "Community Building"]
   
   # Social links
@@ -93,6 +108,14 @@ weight = 6
     name = "Mastodon"
     url = "https://hachyderm.io/@doniacld"
     icon = "mastodon"
+  [[params.social]]
+    name = "YouTube"
+    url = "https://www.youtube.com/@doniacld"
+    icon = "youtube"
+  [[params.social]]
+    name = "Instagram"
+    url = "https://www.instagram.com/doniacld/"
+    icon = "instagram"
   [[params.social]]
     name = "Medium"
     url = "https://doniacld.medium.com/"

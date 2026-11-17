@@ -1,10 +1,11 @@
 {{ define "main" }}
 <div class="container container--wide">
   {{/* Intro Section */}}
-  <section class="intro">
-    <h1 class="intro__title">Hi!</h1>
+  <section class="intro intro--hero">
+    <div class="intro__copy">
+    <h1 class="intro__title">Hi! <span class="wave" aria-hidden="true">👋</span></h1>
     <p class="intro__text">
-      I'm Donia Chaiehloudj, a Software Engineer and community oriented working at Isovalent @Cisco.
+      I'm Donia Chaiehloudj, a Software Engineer at Isovalent (Cisco), working at the intersection of open source, cloud-native technologies and developer communities.
     </p>
     <p class="intro__text">
       I am currently focusing on open source, Cilium and eBPF but I am also passionate about Go (you can even buy the <a href="/book/">book "Learn Go with Pocket-Sized Projects"</a> I co-wrote with Aliénor Latour and Pascal Bertrand). Let's connect!
@@ -17,7 +18,28 @@
       </a>
       {{- end }}
     </div>
+    <div class="intro__ctas">
+      <a class="btn btn--primary" href="/talks/">See my talks</a>
+      <a class="btn btn--secondary" href="/speaker-kit/">Invite me to speak</a>
+    </div>
+    </div>
+    <div class="intro__photo">
+      <img src="/images/speaker-kit/donia-chaiehloudj-headshot-web.jpg" alt="Donia Chaiehloudj" width="320" height="400">
+    </div>
   </section>
+
+  {{ with site.Data.moments }}
+  <section class="section moments" aria-label="Moments">
+    <div class="moments__track">
+      {{ range . }}
+      <a class="moment" href="{{ .link }}">
+        <img src="{{ .image }}" alt="{{ .caption }}" loading="lazy" decoding="async">
+        <span class="moment__caption">{{ .caption }}</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
   
   {{/* Latest Blog Posts - sorted by date descending */}}
   {{ $posts := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
@@ -25,7 +47,7 @@
   <section class="section">
     <div class="section__header">
       <h2 class="section__title">Latest Blog Posts</h2>
-      <a href="/blog/" class="section__link">View all →</a>
+      <a href="/writing/" class="section__link">All writing →</a>
     </div>
     <div class="post-cards">
       {{ range first 2 $posts }}
@@ -43,8 +65,8 @@
       <h2 class="section__title">Latest Talks</h2>
       <a href="/talks/" class="section__link">View all →</a>
     </div>
-    <div class="card-grid">
-      {{ range first 2 $talks }}
+    <div class="talk-grid">
+      {{ range first 3 $talks }}
       {{ partial "card-talk.html" . }}
       {{ end }}
     </div>
@@ -59,13 +81,34 @@
       <h2 class="section__title">Latest Podcasts</h2>
       <a href="/podcasts/" class="section__link">View all →</a>
     </div>
-    <div class="card-grid">
-      {{ range first 2 $podcasts }}
+    <div class="talk-grid">
+      {{ range first 3 $podcasts }}
       {{ partial "card-podcast.html" . }}
       {{ end }}
     </div>
   </section>
   {{ end }}
-  
+
+  {{ with site.Data.instagram }}
+  <section class="section">
+    <div class="section__header">
+      <h2 class="section__title">On Instagram</h2>
+      <a href="{{ .profile }}" class="section__link" target="_blank" rel="noopener">@doniacld →</a>
+    </div>
+    {{ with .posts }}
+    <div class="insta-grid">
+      {{ range first 6 . }}
+      <blockquote class="instagram-media" data-instgrm-permalink="{{ . }}" data-instgrm-version="14"><a href="{{ . }}" target="_blank" rel="noopener">View this post on Instagram</a></blockquote>
+      {{ end }}
+    </div>
+    <script async src="https://www.instagram.com/embed.js"></script>
+    {{ else }}
+    <a class="insta-cta" href="{{ .profile }}" target="_blank" rel="noopener">
+      <span class="insta-cta__icon">{{ partial "icons/social.html" "instagram" }}</span>
+      <span><strong>Behind the scenes of conferences, community events and dev life.</strong><br>Follow @doniacld on Instagram</span>
+    </a>
+    {{ end }}
+  </section>
+  {{ end }}
 </div>
 {{ end }}

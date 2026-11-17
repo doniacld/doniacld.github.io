@@ -12,7 +12,9 @@ tags:
 video_url: "https://www.youtube.com/watch?v=ErvEof11n8Q"
 episode_url: "https://open.spotify.com/episode/01XG1DqSey9QU7WikN7ytj"
 cover_image: ""
-role: "host"
+role: "producer & host"
+category: "show"
+show: "what06"
 featured: false
 source_post: ""
 draft: false

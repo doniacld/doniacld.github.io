@@ -1,19 +1,63 @@
 {{ define "main" }}
-<div class="container container--wide">
-  <header class="page-header">
+{{ $pages := .Pages.ByDate.Reverse }}
+{{ $tech := where $pages "Params.category" "tech" }}
+{{ $guest := where $pages "Params.category" "guest" }}
+{{ $shows := site.Data.shows | default slice }}
+<div class="container container--xwide">
+  <header class="page-header page-header--left">
     <h1 class="page-header__title">Podcasts</h1>
-    <p class="page-header__description">Podcast appearances and interviews</p>
+    <p class="talks-summary">Tech live streams I host, conversations where I'm the guest, and the podcasts I make with WHAT06 and Apricot.</p>
+    {{ with .Content }}<div class="page-header__content">{{ . }}</div>{{ end }}
   </header>
-  
-  {{ $pages := .Pages.ByDate.Reverse }}
-  {{ if $pages }}
-  <div class="card-grid">
-    {{ range $pages }}
-    {{ partial "card-podcast.html" . }}
+
+  {{ with $tech }}
+  <section class="pod-section">
+    <h2 class="pod-section__title">Tech live streams</h2>
+    <p class="pod-section__intro">I co-host <a href="https://www.youtube.com/@eBPFCilium">eCHO</a>, the eBPF &amp; Cilium Office Hours live stream: releases, demos and deep dives with the people building them.</p>
+    <div class="talk-grid">{{ range . }}{{ partial "card-podcast.html" . }}{{ end }}</div>
+  </section>
+  {{ end }}
+
+  {{ with $guest }}
+  <section class="pod-section">
+    <h2 class="pod-section__title">As a guest</h2>
+    <p class="pod-section__intro">Conversations about Go, eBPF, careers, community and women in tech.</p>
+    <div class="talk-grid">{{ range . }}{{ partial "card-podcast.html" . }}{{ end }}</div>
+  </section>
+  {{ end }}
+
+  {{ with $shows }}
+  <section class="pod-section">
+    <h2 class="pod-section__title">My podcasts</h2>
+    {{ range . }}
+    {{ $key := .key }}
+    {{ $eps := where $pages "Params.show" $key }}
+    <div class="show">
+      <div class="show__card">
+        {{ with .image }}<img class="show__art" src="{{ . }}" alt="" width="160" height="160" loading="lazy">{{ end }}
+        <div class="show__body">
+          <h3 class="show__name">{{ .name }}{{ with .role }} <span class="show__role">{{ . }}</span>{{ end }}</h3>
+          {{ with .work }}<p class="show__work">{{ . }}</p>{{ end }}
+          <p class="show__desc">{{ .description }}</p>
+          <div class="show__links">
+            {{ if .youtube }}<a class="show__icon" href="{{ .youtube }}" target="_blank" rel="noopener" aria-label="Watch on YouTube">{{ partial "icons/social.html" "youtube" }}</a>
+            {{ with .spotify }}<a class="show__icon" href="{{ . }}" target="_blank" rel="noopener" aria-label="Listen on Spotify">{{ partial "icons/social.html" "spotify" }}</a>{{ end }}
+            {{ else }}{{ with .spotify }}<a class="show__icon" href="{{ . }}" target="_blank" rel="noopener" aria-label="Listen on Spotify">{{ partial "icons/social.html" "spotify" }}</a>{{ end }}{{ end }}
+            {{ with .instagram }}<a class="show__icon" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ $.Title }} Instagram">{{ partial "icons/social.html" "instagram" }}</a>{{ end }}
+            {{ with .linkedin }}<a class="show__icon" href="{{ . }}" target="_blank" rel="noopener" aria-label="LinkedIn">{{ partial "icons/social.html" "linkedin" }}</a>{{ end }}
+            {{ with .website }}<a class="show__icon" href="{{ . }}" target="_blank" rel="noopener" aria-label="Website">{{ partial "icons/social.html" "website" }}</a>{{ end }}
+          </div>
+        </div>
+        {{ with .teaser }}
+        <div class="show__teaser">
+          <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}" title="Podcast teaser" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        {{ end }}
+      </div>
+      {{ with $eps }}<div class="talk-grid">{{ range . }}{{ partial "card-podcast.html" . }}{{ end }}</div>{{ end }}
+    </div>
     {{ end }}
-  </div>
-  {{ else }}
-  <p style="text-align: center; color: var(--color-text-muted);">No podcast episodes yet. Check back soon!</p>
+  </section>
   {{ end }}
 </div>
 {{ end }}
