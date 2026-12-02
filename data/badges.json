@@ -1,5 +1,15 @@
 [
   {
+    "id": "412b5e3f-61fe-4ece-8efa-4eb3c58b469b",
+    "name": "Mitigating PHP2Shell with Shirudo",
+    "issuer": "Isovalent",
+    "issued": "2026-12-01",
+    "expires": "",
+    "category": "learning",
+    "image": "/images/badges/mitigating-php2shell-with-shirudo.png",
+    "url": "https://www.credly.com/badges/412b5e3f-61fe-4ece-8efa-4eb3c58b469b/public_url"
+  },
+  {
     "id": "c4b85674-6d1d-4d2c-85a3-be45cb103310",
     "name": "eBPF + Go Development",
     "issuer": "Isovalent",
