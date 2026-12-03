@@ -10,6 +10,16 @@
     "url": "https://www.credly.com/badges/412b5e3f-61fe-4ece-8efa-4eb3c58b469b/public_url"
   },
   {
+    "id": "018f396b-350c-4212-9063-7ca1cbd35a33",
+    "name": "Speaker - Cloud Native Sustainability Month 2026",
+    "issuer": "The Linux Foundation",
+    "issued": "2026-10-31",
+    "expires": "",
+    "category": "speaker",
+    "image": "/images/badges/speaker-cloud-native-sustainability-month-2026.png",
+    "url": "https://www.credly.com/badges/018f396b-350c-4212-9063-7ca1cbd35a33/public_url"
+  },
+  {
     "id": "c4b85674-6d1d-4d2c-85a3-be45cb103310",
     "name": "eBPF + Go Development",
     "issuer": "Isovalent",
