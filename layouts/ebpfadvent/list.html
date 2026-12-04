@@ -1,0 +1,163 @@
+{{ define "main" }}
+{{ $data := site.Data.advent_calendar }}
+{{ $emoji := dict "lab" "🧪" "site" "🔗" "docs" "📑" "book" "📖" "kids" "📖 👧" "code" "💻" }}
+{{ $t := $data.trailer | default dict }}
+{{ $cells := slice }}
+{{ range seq 25 }}
+  {{ $d := . }}
+  {{ $ep := index (where ($data.days | default slice) "day" $d) 0 }}
+  {{ $cells = $cells | append (dict "label" (string $d) "title" ($ep.title | default "") "youtube" ($ep.youtube | default "") "linkedin" ($ep.linkedin | default "") "instagram" ($ep.instagram | default "") "learn" ($ep.learn_more | default slice)) }}
+{{ end }}
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://static.doubleclick.net">
+<div class="container container--wide">
+  <header class="page-header advent-header">
+    <h1 class="page-header__title">{{ .Title }}</h1>
+  </header>
+  <section class="advent-hero{{ if $t.youtube }} has-trailer{{ end }}">
+    <div class="advent-hero__text">
+      <p class="advent-intro">eBPF can feel mysterious and hard to approach. Curious to know more about it?</p>
+      <p class="advent-intro">From December 1st to 25th, a short video every day to understand how eBPF works, explore its ecosystem, and see how to leverage it in the cloud native world, and more.</p>
+      {{ with $data.follow }}
+      <p class="advent-links">
+        <span>Follow to not miss a day</span>
+        {{ with .linkedin }}<a class="advent-links__icon" href="{{ . }}" target="_blank" rel="noopener" data-platform="linkedin" aria-label="Follow on LinkedIn" title="LinkedIn">{{ partial "icons/social.html" "linkedin" }}</a>{{ end }}
+        {{ with .instagram }}<a class="advent-links__icon" href="{{ . }}" target="_blank" rel="noopener" data-platform="instagram" aria-label="Follow on Instagram" title="Instagram">{{ partial "icons/social.html" "instagram" }}</a>{{ end }}
+        {{ with .youtube }}<a class="advent-links__icon" href="{{ . }}" target="_blank" rel="noopener" data-platform="youtube" aria-label="Follow on YouTube" title="YouTube">{{ partial "icons/social.html" "youtube" }}</a>{{ end }}
+      </p>
+      {{ end }}
+      {{ with $data.playlist }}<p class="advent-links"><a class="advent-links__icon" href="{{ . }}" target="_blank" rel="noopener" data-platform="youtube">{{ partial "icons/social.html" "youtube" }}Playlist on YouTube</a></p>{{ end }}
+      <p class="advent-hint">Open a cell below to watch a day.</p>
+    </div>
+    {{ with $t.youtube }}
+    <div class="advent-hero__video">
+      <button type="button" class="advent-trailer-embed" data-yt="{{ . }}" aria-label="Play the trailer: {{ $t.title }}" style="background-image: url(https://i.ytimg.com/vi/{{ . }}/hqdefault.jpg)">
+        <span class="advent-trailer-embed__play" aria-hidden="true">&#9654;</span>
+      </button>
+      <p class="advent-hero__caption">Trailer: {{ $t.title }}</p>
+      <p class="advent-modal__links">
+        <a class="advent-modal__icon" data-platform="youtube" href="https://www.youtube.com/shorts/{{ . }}" target="_blank" rel="noopener" aria-label="Watch on YouTube" title="YouTube">{{ partial "icons/social.html" "youtube" }}</a>
+        {{ with $t.instagram }}<a class="advent-modal__icon" data-platform="instagram" href="{{ . }}" target="_blank" rel="noopener" aria-label="Watch on Instagram" title="Instagram">{{ partial "icons/social.html" "instagram" }}</a>{{ end }}
+        {{ with $t.linkedin }}<a class="advent-modal__icon" data-platform="linkedin" href="{{ . }}" target="_blank" rel="noopener" aria-label="Watch on LinkedIn" title="LinkedIn">{{ partial "icons/social.html" "linkedin" }}</a>{{ end }}
+      </p>
+    </div>
+    {{ end }}
+  </section>
+
+  <hr class="advent-divider">
+
+  <div class="hive">
+    {{ range $r := seq 0 4 }}
+    <div class="hive__row">
+      {{ range $c := seq 0 4 }}
+      {{ $cell := index $cells (add (mul $r 5) $c) }}
+      {{ if $cell.youtube }}
+      <button type="button" class="hex hex--open advent-play" data-learn="learn-{{ $cell.label }}" data-yt="{{ $cell.youtube }}" data-linkedin="{{ $cell.linkedin }}" data-instagram="{{ $cell.instagram }}" data-title="Day {{ $cell.label }}: {{ $cell.title }}" aria-label="Day {{ $cell.label }}: {{ $cell.title }}">
+        <img src="https://i.ytimg.com/vi/{{ $cell.youtube }}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+        <span class="hex__label">{{ $cell.label }}</span>
+      </button>
+      {{ with $cell.learn }}<template id="learn-{{ $cell.label }}">{{ range . }}<li><span class="advent-res__emoji" aria-hidden="true">{{ index $emoji (.type | default "site") | default "🔗" }}</span><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></li>{{ end }}</template>{{ end }}
+      {{ else }}
+      <div class="hex hex--closed" aria-label="Day {{ $cell.label }}, coming soon"><span class="hex__label">{{ $cell.label }}</span></div>
+      {{ end }}
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>
+
+<dialog class="advent-modal" aria-label="Advent video">
+  <button type="button" class="advent-modal__close" aria-label="Close video">&times;</button>
+  <button type="button" class="advent-modal__nav advent-modal__nav--prev" aria-label="Previous day">&#8249;</button>
+  <button type="button" class="advent-modal__nav advent-modal__nav--next" aria-label="Next day">&#8250;</button>
+  <div class="advent-modal__body">
+    <div class="advent-modal__main">
+      <div class="advent-modal__video"><span class="advent-modal__spinner" aria-hidden="true"></span><iframe title="Advent video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      <p class="advent-modal__title"></p>
+      <p class="advent-modal__links">
+        <a class="advent-modal__icon" data-platform="youtube" target="_blank" rel="noopener" aria-label="Watch on YouTube" title="YouTube">{{ partial "icons/social.html" "youtube" }}</a>
+        <a class="advent-modal__icon" data-platform="instagram" target="_blank" rel="noopener" aria-label="Watch on Instagram" title="Instagram" data-fallback="{{ with $data.follow }}{{ .instagram }}{{ end }}">{{ partial "icons/social.html" "instagram" }}</a>
+        <a class="advent-modal__icon" data-platform="linkedin" target="_blank" rel="noopener" aria-label="Watch on LinkedIn" title="LinkedIn" data-fallback="{{ with $data.follow }}{{ .linkedin }}{{ end }}">{{ partial "icons/social.html" "linkedin" }}</a>
+      </p>
+    </div>
+    <aside class="advent-modal__learn">
+      <h2 class="advent-modal__learn-title">Learn more</h2>
+      <ul class="advent-modal__day-links"></ul>
+      {{ with $data.resources }}
+      <h3 class="advent-modal__learn-sub">More resources to learn about 🐝 eBPF</h3>
+      <ul>{{ range . }}<li><span class="advent-res__emoji" aria-hidden="true">{{ index $emoji (.type | default "site") | default "🔗" }}</span><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></li>{{ end }}</ul>
+      {{ end }}
+    </aside>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  const t = document.querySelector(".advent-trailer-embed");
+  if (t) t.addEventListener("click", function () {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + t.dataset.yt + "?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3";
+    f.title = t.getAttribute("aria-label");
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    t.replaceWith(Object.assign(document.createElement("div"), { className: "advent-trailer-embed is-playing" }));
+    document.querySelector(".advent-trailer-embed.is-playing").appendChild(f);
+  });
+})();
+(function () {
+  const modal = document.querySelector(".advent-modal");
+  if (!modal) return;
+  const frame = modal.querySelector("iframe");
+  const title = modal.querySelector(".advent-modal__title");
+  const links = modal.querySelector(".advent-modal__links");
+  const video = modal.querySelector(".advent-modal__video");
+  const learn = modal.querySelector(".advent-modal__learn");
+  frame.addEventListener("load", function () { if (frame.src !== "about:blank") video.classList.add("is-ready"); });
+  function setIcon(platform, href) {
+    const a = links.querySelector('[data-platform="' + platform + '"]');
+    href = href || a.dataset.fallback;
+    a.hidden = !href;
+    if (href) a.href = href;
+  }
+  const cells = Array.from(document.querySelectorAll(".advent-play"));
+  const prev = modal.querySelector(".advent-modal__nav--prev");
+  const next = modal.querySelector(".advent-modal__nav--next");
+  const dayLinks = learn.querySelector(".advent-modal__day-links");
+  const hasLabs = !!learn.querySelector(".advent-modal__learn-sub");
+  let current = -1;
+  function show(i) {
+    if (i < 0 || i >= cells.length) return;
+    current = i;
+    const cell = cells[i];
+    video.style.backgroundImage = "url(https://i.ytimg.com/vi/" + cell.dataset.yt + "/hqdefault.jpg)";
+    video.classList.remove("is-ready");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + cell.dataset.yt + "?autoplay=1&playsinline=1&rel=0&cc_load_policy=0&iv_load_policy=3";
+    title.textContent = cell.dataset.title;
+    setIcon("youtube", "https://www.youtube.com/shorts/" + cell.dataset.yt);
+    setIcon("instagram", cell.dataset.instagram);
+    setIcon("linkedin", cell.dataset.linkedin);
+    const tpl = document.getElementById(cell.dataset.learn);
+    dayLinks.replaceChildren(tpl ? tpl.content.cloneNode(true) : "");
+    dayLinks.hidden = !tpl;
+    learn.hidden = !tpl && !hasLabs;
+    modal.classList.toggle("has-learn", !learn.hidden);
+    prev.disabled = i === 0;
+    next.disabled = i === cells.length - 1;
+    if (!modal.open) modal.showModal();
+  }
+  cells.forEach(function (cell, i) { cell.addEventListener("click", function () { show(i); }); });
+  prev.addEventListener("click", function () { show(current - 1); });
+  next.addEventListener("click", function () { show(current + 1); });
+  modal.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+  });
+  modal.querySelector(".advent-modal__close").addEventListener("click", function () { modal.close(); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+  modal.addEventListener("close", function () { frame.src = "about:blank"; });
+})();
+</script>
+{{ end }}

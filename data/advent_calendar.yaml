@@ -1,0 +1,94 @@
+# eBPF Advent Calendar 2026, shown at /ebpfadvent/
+# Add the YouTube Shorts ID (the part after /shorts/) as each day is published.
+# Days without a `youtube` ID show as closed cells.
+# Optional per day: `linkedin` and `instagram` post URLs, shown under the video.
+# Empty links are hidden.
+# Optional per day: `learn_more`, a list of { title, url, type } shown next to the video.
+# `type` sets the emoji: lab 🧪, site 🔗, docs 📑, book 📖, kids 📖 👧, code 💻 (default 🔗).
+# Shown under the intro. `follow` profiles are also used in the popup
+# for days that don't have their own LinkedIn/Instagram post yet.
+playlist: "https://www.youtube.com/playlist?list=PLJlxv9t1qOiM"
+follow:
+  linkedin: "https://www.linkedin.com/in/donia-chaiehloudj"
+  instagram: "https://www.instagram.com/doniacld/"
+  youtube: "https://www.youtube.com/@doniacld"
+# Shown in every popup's Learn more panel, under "More resources to learn about 🐝 eBPF".
+resources:
+  - title: "Getting started with eBPF (Isovalent lab)"
+    url: "https://isovalent.com/labs/ebpf-getting-started/"
+    type: lab
+  - title: "Learning eBPF Tutorial (Isovalent lab)"
+    url: "https://isovalent.com/labs/learning-ebpf-tutorial/"
+    type: lab
+  - title: "All eBPF labs (Isovalent)"
+    url: "https://labs.isovalent.com/#/zone/ebpf"
+    type: lab
+  - title: "ebpf.io"
+    url: "https://ebpf.io/"
+    type: site
+  - title: "eBPF Docs"
+    url: "https://docs.ebpf.io/"
+    type: docs
+  - title: "Buzzing Across Space: illustrated children's guide to eBPF"
+    url: "https://ebpf.io/books/buzzing-across-space-illustrated-childrens-guide-to-ebpf.pdf"
+    type: kids
+trailer:
+  title: "What is eBPF?"
+  youtube: "NmDzzWZ_02s"
+  linkedin: ""
+  instagram: "https://www.instagram.com/p/DgPXQJ_TyWe/"
+days:
+  - day: 1
+    title: "What is eBPF? Your code, inside the kernel"
+    youtube: "PaqfTFOCQEw"
+    linkedin: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533297650293489664"
+    instagram: "https://www.instagram.com/doniacld/reel/DgZO8CdRneD/"
+    learn_more:
+      - title: "What is eBPF? (ebpf.io)"
+        url: "https://ebpf.io/what-is-ebpf/"
+        type: site
+      - title: "Linux kernel BPF documentation"
+        url: "https://docs.kernel.org/bpf/"
+        type: docs
+  - day: 2
+    title: "How the verifier proves your code safe"
+    youtube: "XRWHNwYQDkY"
+    linkedin: "https://www.linkedin.com/posts/donia-chaiehloudj_ebpf-linux-ebpfadventcalendar-ugcPost-7533298919284469760-F72Y/"
+    instagram: "https://www.instagram.com/doniacld/reel/DgbzrHcx6nl/"
+    learn_more:
+      - title: "eBPF verifier (kernel docs)"
+        url: "https://docs.kernel.org/bpf/verifier.html"
+        type: docs
+      - title: "Verifier concepts (eBPF Docs)"
+        url: "https://docs.ebpf.io/linux/concepts/verifier/"
+        type: docs
+  - day: 3
+    title: "eBPF runs as native machine code"
+    youtube: "RMDdVXWvZck"
+    linkedin: "https://www.linkedin.com/posts/donia-chaiehloudj_ebpf-ebpf-linux-ugcPost-7533302827486482432-qa9P/"
+    instagram: "https://www.instagram.com/doniacld/reel/DgeYcnExjek/"
+    learn_more:
+      - title: "BPF instruction set (kernel docs)"
+        url: "https://docs.kernel.org/bpf/standardization/instruction-set.html"
+        type: docs
+      - title: "BPF and XDP reference guide (Cilium docs)"
+        url: "https://docs.cilium.io/en/stable/reference-guides/bpf/"
+        type: docs
+      - title: "bpftool"
+        url: "https://github.com/libbpf/bpftool"
+        type: code
+  - day: 4
+    title: "Your eBPF program can outlive its loader"
+    youtube: "jYvLlrKJiWE"
+    linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7534518889217462272/"
+    instagram: "https://www.instagram.com/doniacld/reel/Dgg9UcLRjak/"
+    learn_more:
+      - title: "Pinning (eBPF Docs)"
+        url: "https://docs.ebpf.io/linux/concepts/pinning/"
+        type: docs
+      - title: "ebpf-go documentation"
+        url: "https://ebpf-go.dev/"
+        type: docs
+      - title: "My eBPF + Go lab"
+        url: "https://github.com/doniacld/ebpf-go-lab"
+        type: lab

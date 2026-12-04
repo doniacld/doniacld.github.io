@@ -21,6 +21,11 @@ enableEmoji = true
 
 # Main navigation
 [[menu.main]]
+name = "eBPF Advent"
+url = "/ebpfadvent/"
+weight = -1
+
+[[menu.main]]
 name = "Talks"
 url = "/talks/"
 weight = 1
