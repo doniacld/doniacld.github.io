@@ -1,6 +1,18 @@
 [
   {
     "kind": "article",
+    "source": "CodSpeed blog",
+    "url": "https://codspeed.io/blog/xmas-performance-challenge-guide",
+    "title": "Make Open Source Faster This Christmas: Your First xMas Performance Challenge",
+    "date": "2026-12-15",
+    "summary": "A hands-on walkthrough of the xMas Performance Challenge on dav2d: profile the decoder, optimize a hotspot, measure the gain with CodSpeed, and submit it to the leaderboard.",
+    "image": "/images/writing/codspeed-xmas-challenge-guide.jpg",
+    "themes": [
+      "Community"
+    ]
+  },
+  {
+    "kind": "article",
     "source": "Isovalent blog",
     "url": "https://isovalent.com/blog/post/cilium-1-20/",
     "title": "Cilium 1.20: Gateway API ExternalAuth, TCPRoute/UDPRoute, ENI IPAM for IPv6, and more!",
