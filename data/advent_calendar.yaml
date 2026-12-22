@@ -92,3 +92,93 @@ days:
       - title: "My eBPF + Go lab"
         url: "https://github.com/doniacld/ebpf-go-lab"
         type: lab
+  - day: 5
+    title: "Maps: where eBPF keeps and shares its state"
+    youtube: "alQyrZwjNkM"
+    linkedin: ""
+    instagram: ""
+  - day: 6
+    title: "Tracepoint, kprobe, fentry or uprobe: picking the right hook"
+    youtube: "yuGZnNJhPTk"
+    linkedin: ""
+    instagram: ""
+  - day: 7
+    title: "One binary, every kernel: how CO-RE works"
+    youtube: "Wfd2A2eS0aY"
+    linkedin: ""
+    instagram: ""
+  - day: 8
+    title: "Hot-swapping kernel logic: tail calls"
+    youtube: "QuS6gGgkRr0"
+    linkedin: ""
+    instagram: ""
+  - day: 9
+    title: "How eBPF gains new powers every release: kfuncs"
+    youtube: "6LphS5egO5E"
+    linkedin: ""
+    instagram: ""
+  - day: 10
+    title: "One pointer, two worlds: BPF arena"
+    youtube: "bvUV-mwl0dk"
+    linkedin: ""
+    instagram: ""
+  - day: 11
+    title: "You don't always need to write eBPF code"
+    youtube: "Mcq00KfiYgM"
+    linkedin: ""
+    instagram: ""
+  - day: 12
+    title: "Flame graphs for any binary, no frame pointers needed"
+    youtube: "bRWh57rc8bM"
+    linkedin: ""
+    instagram: ""
+  - day: 13
+    title: "How eBPF understands HTTP/2"
+    youtube: "H4vwEYE8IBw"
+    linkedin: ""
+    instagram: ""
+  - day: 14
+    title: "How cheap is eBPF? Let's measure it"
+    youtube: "iZ1hTelIHkw"
+    linkedin: ""
+    instagram: ""
+  - day: 15
+    title: "The fastest place to handle a packet: native XDP"
+    youtube: "dlLRL2NbRrw"
+    linkedin: ""
+    instagram: ""
+  - day: 16
+    title: "tcx: networking programs that cooperate"
+    youtube: "kAsKvuKR1e0"
+    linkedin: ""
+    instagram: ""
+  - day: 17
+    title: "Datapath plugins: extending Cilium's own programs"
+    youtube: "avL3pZ792ng"
+    linkedin: ""
+    instagram: ""
+  - day: 18
+    title: "Load balancing at connect(), before the first packet"
+    youtube: "sIP5dEHlt-Q"
+    linkedin: ""
+    instagram: ""
+  - day: 19
+    title: "Every packet carries its identity"
+    youtube: "YIfrGzaLEU4"
+    linkedin: ""
+    instagram: ""
+  - day: 20
+    title: "Pods at host speed: netkit"
+    youtube: "iNkKN14kink"
+    linkedin: ""
+    instagram: ""
+  - day: 21
+    title: "Security at the kernel's own checkpoints: BPF LSM"
+    youtube: "Pwphe6WkYJI"
+    linkedin: ""
+    instagram: ""
+  - day: 22
+    title: "Tetragon: observe and enforce inside the kernel"
+    youtube: "EvVKmA8M_S0"
+    linkedin: ""
+    instagram: ""
