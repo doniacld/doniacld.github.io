@@ -1,0 +1,33 @@
+@startuml poptrie-lookup
+' How a poptrie lookup walks an IPv4 or IPv6 address, 6 bits per level.
+' Source: construct4/construct6 and the matcher! macro in oxidecomputer/poptrie src/lib.rs
+
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 14
+skinparam rectangle {
+  RoundCorner 8
+  BorderColor #555555
+}
+skinparam ArrowColor #555555
+left to right direction
+
+rectangle "**IPv4 address**\n32 bits\n\n6 bits per level\n→ at most **6 levels**" as v4 #E8F4FD
+rectangle "**IPv6 address**\n128 bits\n\n6 bits per level\n→ at most **22 levels**" as v6 #FEF5E7
+
+rectangle "**Next 6 bits**\nn = 0…63" as chunk #F2F3F4
+
+rectangle "**Trie node**\n64-bit bitmap\nbit n set → go deeper" as node #E9F7EF
+
+rectangle "**Child index**\npopcnt(bits below n)\n+ node offset" as pop #E9F7EF
+
+rectangle "**Leaf**\nnext hop" as leaf #FDEDEC
+
+v4 --> chunk
+v6 --> chunk
+chunk --> node
+node --> pop : bit n set
+pop --> chunk : next level
+node --> leaf : bit n not set
+
+@enduml
