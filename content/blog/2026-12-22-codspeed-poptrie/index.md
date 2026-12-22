@@ -1,5 +1,5 @@
 ---
-title: "CodSpeed: Benchmarks to make open source faster and more sustainable 🌱"
+title: "CodSpeed on Oxide's Rust poptrie: benchmarks to make open source faster and more sustainable 🌱"
 date: 2026-12-22
 slug: "benchmarking-open-source-with-codspeed"
 tags:
@@ -61,7 +61,7 @@ Log in at [codspeed.io](https://codspeed.io) with GitHub and install the CodSpee
 
 CodSpeed can open the setup pull request for you, or you write the workflow yourself. For Rust with Criterion, the code change is one line in [`Cargo.toml`](https://github.com/doniacld/poptrie/blob/main/Cargo.toml). CodSpeed's compatibility crate is renamed to `criterion`, so the benchmark code doesn't change:
 
-```toml
+```toml {title="Cargo.toml" hl_lines=[2]}
 [dev-dependencies]
 criterion = { version = "6.2.0", package = "codspeed-criterion-compat" }
 proptest = "1"
@@ -70,7 +70,7 @@ poptrie-test-util = { path = "test-util", features = ["proptest"] }
 
 Here is the complete workflow from my fork, [`.github/workflows/codspeed.yml`](https://github.com/doniacld/poptrie/blob/main/.github/workflows/codspeed.yml). It builds the benchmarks for the modes you want and runs them through the CodSpeed action:
 
-```yaml
+```yaml {title=".github/workflows/codspeed.yml" hl_lines=[14,34,38,39]}
 name: CodSpeed Benchmarks
 
 on:
@@ -141,7 +141,7 @@ The same benchmarks run in three places, and each one answers a different questi
 
 **Locally: does it still work, and is my change faster?** `cargo codspeed build` and `cargo codspeed run` build and execute every benchmark through CodSpeed's harness. On macOS that only checks the benchmarks run, since simulation and memory need Linux tools (Valgrind and eBPF); macOS supports walltime only. On Linux, the [CodSpeed CLI](https://codspeed.io/docs/cli) measures for real and uploads the result, and `--base` compares it against an earlier run, for example the latest `main`:
 
-```sh
+```sh {title="Terminal" hl_lines=[2]}
 cargo codspeed build -m simulation
 codspeed run -m simulation --base <run-id-of-main> -- cargo codspeed run
 ```
@@ -202,7 +202,7 @@ Construction happens in the [`construct!` macro](https://github.com/oxidecompute
 
 Here is the shape of the macro, with the per-route work of step 2 left out. Step 3 is the `extend_from_slice` line near the end:
 
-```rust
+```rust {title="src/lib.rs" hl_lines=[13,23]}
 macro_rules! construct {
     ($self:ident, $tree:ident, $bits:expr, $depth:expr, $rt:ident<$t:tt>, $w:tt) => {{
         let mut forest = vec![(0, $tree)];
@@ -244,7 +244,7 @@ Is there a Rust reason to write it this way? Only if you need to keep using the 
 
 The fix takes `subsubforest` by value, so `extend` moves the tables instead of copying them. A move only copies the small `BTreeMap` handle, not its contents:
 
-```rust
+```rust {title="src/lib.rs" hl_lines=[1]}
 subforest.extend(subsubforest);
 ```
 

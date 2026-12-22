@@ -1,0 +1,11 @@
+{{- /* Code blocks with an optional file name in the title bar:
+       ```toml {title="Cargo.toml"} */ -}}
+{{- $title := .Attributes.title -}}
+{{- if .Type -}}
+<div class="codeblock{{ with $title }} codeblock--titled{{ end }}">
+  {{- with $title }}<div class="codeblock__title">{{ . }}</div>{{ end -}}
+  {{- (transform.HighlightCodeBlock .).Wrapped -}}
+</div>
+{{- else -}}
+<pre><code>{{ .Inner }}</code></pre>
+{{- end -}}

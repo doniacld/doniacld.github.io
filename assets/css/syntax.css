@@ -540,3 +540,57 @@
   --color-code-bg: var(--code-carbon-bg);
   --color-accent-subtle: rgba(139, 233, 253, 0.12);
 }
+
+/* Line numbers are rendered as a table: undo the article table styles
+   (row hover background, cell padding and borders) inside code blocks. */
+.highlight table,
+.highlight tr,
+.highlight tr:hover,
+.highlight td {
+  background: transparent;
+  border: 0;
+}
+
+.highlight td {
+  padding: 0;
+}
+
+/* Tighter gap between line numbers and code */
+.highlight .lntd:first-child pre {
+  padding-right: 0;
+}
+
+.highlight .lntd:last-child pre {
+  padding-left: var(--space-2);
+}
+
+/* File name in the title bar, next to the window dots */
+.codeblock {
+  position: relative;
+}
+
+.codeblock__title {
+  position: absolute;
+  top: 11px;
+  left: 80px;
+  right: 80px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--code-carbon-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Highlighted lines (hl_lines) inside Carbon blocks */
+.highlight .chroma .hl {
+  display: block;
+  background-color: rgba(139, 233, 253, 0.14);
+  box-shadow: inset 3px 0 0 #8be9fd;
+  margin: 0 calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+}
+.highlight .lntd:first-child .hl { box-shadow: none; background: transparent; color: #8be9fd; margin: 0; padding: 0; }
