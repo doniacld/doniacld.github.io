@@ -1,6 +1,19 @@
 [
   {
     "kind": "article",
+    "source": "Isovalent blog",
+    "url": "https://isovalent.com/blog/post/securing-self-hosted-ci-runners-with-shirudo/",
+    "title": "Securing Self-Hosted CI Runners With Shirudo",
+    "date": "2026-12-17",
+    "summary": "Securing self-hosted CI runners with Shirudo to mitigate supply chain risks.",
+    "image": "/images/writing/iso-shirudo-ci-runners.jpg",
+    "themes": [
+      "Security",
+      "eBPF"
+    ]
+  },
+  {
+    "kind": "article",
     "source": "CodSpeed blog",
     "url": "https://codspeed.io/blog/xmas-performance-challenge-guide",
     "title": "Make Open Source Faster This Christmas: Your First xMas Performance Challenge",
@@ -9,6 +22,19 @@
     "image": "/images/writing/codspeed-xmas-challenge-guide.jpg",
     "themes": [
       "Community"
+    ]
+  },
+  {
+    "kind": "article",
+    "source": "Isovalent blog",
+    "url": "https://isovalent.com/blog/post/php2shell-mitigate-with-shirudo/",
+    "title": "Mitigating PHP2Shell with Shirudo and eBPF",
+    "date": "2026-12-10",
+    "summary": "Discover how Shirudo uses eBPF sandboxing, signed upatches and remote attestation to limit the impact of PHP2Shell while security updates roll out.",
+    "image": "/images/writing/iso-shirudo-php2shell.jpg",
+    "themes": [
+      "Security",
+      "eBPF"
     ]
   },
   {
