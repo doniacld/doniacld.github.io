@@ -471,3 +471,72 @@
 .chroma .w {
   color: var(--color-text);
 }
+
+/* ------------------------------------------------------------------
+   Carbon-style code blocks: always dark navy, in light and dark mode.
+   The Dracula token colors above are made for a dark background.
+   ------------------------------------------------------------------ */
+:root {
+  --code-carbon-bg: #0b1d33;
+  --code-carbon-fg: #e6edf3;
+  --code-carbon-muted: #8b9bb8;
+}
+
+.highlight,
+.article__content > pre {
+  position: relative;
+  background: var(--code-carbon-bg);
+  color: var(--code-carbon-fg);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(1, 10, 25, 0.28);
+}
+
+/* Window dots, like carbon.now.sh */
+.highlight::before {
+  content: "";
+  display: block;
+  height: 12px;
+  margin: 16px 0 0 18px;
+  background:
+    radial-gradient(circle, #ff5f56 6px, transparent 6.5px) 0 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #ffbd2e 6px, transparent 6.5px) 20px 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #27c93f 6px, transparent 6.5px) 40px 50% / 12px 12px no-repeat;
+}
+
+.highlight pre {
+  padding-top: var(--space-4);
+}
+
+.highlight .chroma,
+.highlight pre.chroma,
+.article__content > pre code {
+  background: transparent;
+  color: var(--code-carbon-fg);
+}
+
+/* Line numbers */
+.highlight .ln,
+.highlight .lnt {
+  color: #4f6385;
+}
+
+/* Comments: brighter than Dracula's #6272a4 for contrast on navy */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+  color: var(--code-carbon-muted);
+}
+
+/* Inside code blocks, the theme text variables point to the carbon palette,
+   so every token rule that uses them stays readable on navy. */
+.highlight,
+.article__content > pre {
+  --color-text: var(--code-carbon-fg);
+  --color-text-subtle: #4f6385;
+  --color-code-bg: var(--code-carbon-bg);
+  --color-accent-subtle: rgba(139, 233, 253, 0.12);
+}
