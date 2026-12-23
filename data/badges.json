@@ -1,5 +1,15 @@
 [
   {
+    "id": "26a555f2-eca7-4696-8dd1-5811d7df0af6",
+    "name": "eBPF Runtime Security",
+    "issuer": "Isovalent",
+    "issued": "2026-12-23",
+    "expires": "",
+    "category": "learning",
+    "image": "/images/badges/ebpf-runtime-security.png",
+    "url": "https://www.credly.com/badges/26a555f2-eca7-4696-8dd1-5811d7df0af6/public_url"
+  },
+  {
     "id": "412b5e3f-61fe-4ece-8efa-4eb3c58b469b",
     "name": "Mitigating PHP2Shell with Shirudo",
     "issuer": "Isovalent",
