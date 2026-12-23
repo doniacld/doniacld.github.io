@@ -9,7 +9,7 @@
 {{ end }}
 {{ $items = sort $items "date" "desc" }}
 {{ $sources := slice }}{{ range $items }}{{ $sources = $sources | append .source }}{{ end }}
-{{ $themeOrder := slice "eBPF" "Cloud native" "Go" "Conferences" "Community" "Career" }}
+{{ $themeOrder := slice "eBPF" "Security" "Cloud native" "Go" "Conferences" "Community" "Career" }}
 {{ $labs := sort (where $ext "kind" "lab") "date" "desc" }}
 {{ $translations := where $ext "kind" "translation" }}
 <div class="container container--xwide">
